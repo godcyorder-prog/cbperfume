@@ -106,9 +106,15 @@ const ING={
 function setNote(i){
   const keys=Object.keys(ING),k=keys[i],x=ING[k];
   document.querySelectorAll('.ing').forEach((e,j)=>e.classList.toggle('on',j===i));
-  document.getElementById('wBig').style.backgroundImage=`url(${IMG(x.id,500)})`;
+  // the perfumes made with this note, as a 3D ring; each one opens its own page
+  const list=x.in.split(' · ').map(n=>PBY(n)).filter(Boolean), ring=document.getElementById('wRing'), m=list.length;
+  const w=(document.querySelector('.w-pf')||{}).offsetWidth||Math.max(64,Math.min(124,Math.min(innerWidth,innerHeight)*.13));
+  const R=m<3?w*1.15:Math.max(w*1.3,(w+22)/(2*Math.tan(Math.PI/m)));
+  const ang=m===1?[0]:m===2?[-32,32]:list.map((_,q)=>q*360/m);
+  ring.className='w-ring'+(m<3?' sway':'');
+  ring.innerHTML=list.map((p,q)=>`<a class="w-pf in" href="/perfume/${encodeURIComponent(p.slug)}" style="transform:rotateY(${ang[q]}deg) translateZ(${m===1?0:R}px);animation-delay:${q*.08}s" aria-label="${esc(p.n)}: open this perfume"><span class="im" style="background-image:url('${PIMG(p.img)}')"></span><b>${esc(p.n)}</b></a>`).join('');
   document.getElementById('wFam').textContent=x.f;document.getElementById('wName').textContent=x.n;
-  document.getElementById('wDesc').textContent=x.d;document.getElementById('wIn').textContent='Found in: '+x.in;
+  document.getElementById('wDesc').textContent=x.d;document.getElementById('wIn').textContent=m?`Found in ${m} perfume${m>1?'s':''} · tap to explore`:'';
 }
 setNote(0);
 

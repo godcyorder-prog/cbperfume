@@ -322,12 +322,24 @@ footer{padding:12vh 6vw 4vh;border-top:1px solid var(--line)}
 .ing.on span{color:var(--gold-2);margin-top:26px}
 .pointer{display:none;position:absolute;left:50%;top:-34px;transform:translateX(-50%);width:1px;height:24px;background:linear-gradient(var(--gold),transparent)}
 .w-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54%;text-align:center;z-index:2}
-.w-center .big{width:40%;aspect-ratio:1;margin:0 auto 20px;border-radius:50%;background-size:cover;background-position:center;background-color:#eadbc8;box-shadow:0 30px 60px rgba(110,75,30,.3),0 0 0 8px rgba(255,255,255,.7),0 0 0 9px rgba(176,138,78,.35)}
+/* 3D carousel of the perfumes that contain the selected note */
+.w-stage{--cw:clamp(64px,13vmin,124px);position:relative;height:calc(var(--cw) * 1.33 + 40px);margin:0 auto 22px;perspective:800px;perspective-origin:50% 30%}
+.w-ring{position:absolute;left:50%;top:0;width:0;height:100%;transform-style:preserve-3d;animation:wSpin 16s linear infinite}
+.w-ring.sway{animation:wSway 5s ease-in-out infinite alternate}
+.w-stage:hover .w-ring{animation-play-state:paused}
+@keyframes wSpin{to{transform:rotateY(-360deg)}}
+@keyframes wSway{from{transform:rotateY(-22deg)}to{transform:rotateY(22deg)}}
+.w-pf{position:absolute;top:0;left:calc(var(--cw) / -2);width:var(--cw);backface-visibility:hidden;-webkit-backface-visibility:hidden;text-decoration:none;color:var(--ivory)}
+.w-pf .im{display:block;width:100%;aspect-ratio:3/4;border-radius:14px;background-size:cover;background-position:center top;background-color:#eadbc8;box-shadow:0 18px 30px -12px rgba(110,75,30,.5),0 0 0 3px #fff;transition:box-shadow .3s,transform .3s}
+.w-pf:hover .im{box-shadow:0 22px 40px -12px rgba(110,75,30,.6),0 0 0 3px var(--gold);transform:translateY(-6px)}
+.w-pf b{display:block;margin-top:9px;font-family:var(--serif);font-weight:500;font-size:clamp(12px,1.7vmin,16px);white-space:nowrap;text-align:center}
+.w-pf.in{animation:wIn .7s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes wIn{from{opacity:0;scale:.3}to{opacity:1;scale:1}}
 .w-center .fam{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
 .w-center h3{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.8vmin,58px);line-height:1.05;margin-top:8px}
 .w-center p{font-size:clamp(12px,1.6vmin,14px);line-height:1.7;color:var(--ivory-dim);margin:10px auto 0;max-width:330px}
-.w-center .in{margin-top:12px;font-size:12px;color:var(--gold-2)}
-@media (max-width:900px){.wheel{left:50%}.notes-head{top:10vh;right:6vw;max-width:none}.notes-head p{display:none}.wheel{width:94vw;top:58%}.w-center .big{width:30%}.w-center p{display:none}.ing span{font-size:8px;letter-spacing:.15em}}
+.w-center .in{margin-top:12px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-2)}
+@media (max-width:900px){.wheel{left:50%}.notes-head{top:10vh;right:6vw;max-width:none}.notes-head p{display:none}.wheel{width:94vw;top:58%}.w-stage{--cw:clamp(44px,13vw,64px)}.w-center p{display:none}.ing span{font-size:8px;letter-spacing:.15em}}
 
 /* OFFER */
 .offer{padding:4vh 5vw 14vh}
@@ -636,7 +648,7 @@ footer{padding:12vh 6vw 4vh;border-top:1px solid var(--line)}
   <div class="wheel" id="wheel">
     <div class="ring"></div><div class="ring r2"></div><div class="pointer"></div>
     <div class="spin" id="spin"></div>
-    <div class="w-center"><div class="big" id="wBig"></div><div class="fam" id="wFam"></div><h3 id="wName"></h3><p id="wDesc"></p><div class="in" id="wIn"></div></div>
+    <div class="w-center"><div class="w-stage" id="wStage"><div class="w-ring" id="wRing"></div></div><div class="fam" id="wFam"></div><h3 id="wName"></h3><p id="wDesc"></p><div class="in" id="wIn"></div></div>
   </div>
 </section>
 
