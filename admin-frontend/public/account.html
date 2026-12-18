@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CB Perfume Admin · Admin logins</title>
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+<!-- Shown when nobody (or a non-admin) is signed in -->
+<div id="signedOut" class="login" hidden>
+  <div class="card">
+    <img src="/img/cb-logo.png" alt="CB Perfume" class="logo">
+    <h1>Admin logins</h1>
+    <p class="muted">Sign in to the admin panel first, then come back to this page.</p>
+    <a class="btn" href="/" style="text-align:center;text-decoration:none">Go to admin sign in</a>
+  </div>
+</div>
+
+<div id="page" class="acct-page" hidden>
+  <header class="acct-top">
+    <img src="/img/cb-logo.png" alt="CB Perfume" class="logo">
+    <div class="tools">
+      <a class="btn ghost" href="/">← Back to admin panel</a>
+      <button class="btn ghost" id="logout" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="head"><h1>Admin logins</h1><span class="muted">Signed in as <b id="meEmail"></b></span></div>
+
+    <div class="acct-grid">
+      <!-- 1. Create a new admin email + password -->
+      <form class="card" id="newAdmin" novalidate>
+        <h2>Create admin login</h2>
+        <p class="muted">Add a new email and password that can sign in to the admin panel.</p>
+        <label>Name<input name="name" autocomplete="off" required maxlength="80"></label>
+        <label>Email (used to sign in)<input name="email" type="email" autocomplete="off" required maxlength="120"></label>
+        <label>Password<input name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="128"></label>
+        <label>Confirm password<input name="confirm" type="password" autocomplete="new-password" required minlength="12" maxlength="128"></label>
+        <p class="muted">At least 12 characters, with a letter and a number.</p>
+        <p class="err" hidden></p>
+        <div><button class="btn" type="submit">Create admin</button></div>
+      </form>
+
+      <!-- 2. Change my own email -->
+      <form class="card" id="myEmail" novalidate>
+        <h2>My sign-in email</h2>
+        <label>New email<input name="email" type="email" autocomplete="username" required maxlength="120"></label>
+        <label>Current password<input name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
+        <p class="err" hidden></p>
+        <div><button class="btn" type="submit">Change email</button></div>
+      </form>
+
+      <!-- 3. Change my own password -->
+      <form class="card" id="myPassword" novalidate>
+        <h2>My password</h2>
+        <label>Current password<input name="current" type="password" autocomplete="current-password" required maxlength="128"></label>
+        <label>New password<input name="next" type="password" autocomplete="new-password" required minlength="8" maxlength="128"></label>
+        <label>Confirm new password<input name="confirm" type="password" autocomplete="new-password" required minlength="8" maxlength="128"></label>
+        <p class="muted">At least 8 characters with a letter and a number (12 or more recommended). Changing it signs you out on other devices.</p>
+        <p class="err" hidden></p>
+        <div><button class="btn" type="submit">Change password</button></div>
+      </form>
+    </div>
+
+    <!-- 4. Everyone who can sign in to admin -->
+    <h2 style="margin:26px 0 10px">All admin logins</h2>
+    <div class="table" id="adminList"><p class="empty">Loading…</p></div>
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="/account.js"></script>
+</body>
+</html>

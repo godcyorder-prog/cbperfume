@@ -1,0 +1,1 @@
+setTimeout(function(){var l=document.getElementById('loader');if(l&&getComputedStyle(l).transform==='none'&&!window.gsap){l.style.display='none';document.documentElement.classList.add('no-anim')}},4000)

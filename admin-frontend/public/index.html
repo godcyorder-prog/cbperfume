@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CB Perfume Admin</title>
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+<div id="login" class="login" hidden>
+  <form id="loginForm" class="card" novalidate>
+    <img src="/img/cb-logo.png" alt="CB Perfume" class="logo">
+    <h1>Admin sign in</h1>
+    <label>Username<input name="email" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <p class="err" id="loginErr" hidden></p>
+    <button class="btn" type="submit">Sign in</button>
+    <button class="link" type="button" id="forgotLink">Forgot password?</button>
+  </form>
+  <form id="forgotForm" class="card" novalidate hidden>
+    <img src="/img/cb-logo.png" alt="CB Perfume" class="logo">
+    <h1>Reset password</h1>
+    <p class="muted">Enter your admin email. We'll send a link to choose a new password.</p>
+    <label>Email<input name="email" type="email" autocomplete="username" required></label>
+    <p class="err" hidden></p>
+    <p class="ok" hidden></p>
+    <button class="btn" type="submit">Send reset link</button>
+    <button class="link" type="button" data-back>Back to sign in</button>
+  </form>
+  <form id="resetForm" class="card" novalidate hidden>
+    <img src="/img/cb-logo.png" alt="CB Perfume" class="logo">
+    <h1>New password</h1>
+    <label>New password<input name="password" type="password" autocomplete="new-password" required minlength="8"></label>
+    <label>Confirm new password<input name="confirm" type="password" autocomplete="new-password" required minlength="8"></label>
+    <p class="muted">At least 8 characters, with a letter and a number.</p>
+    <p class="err" hidden></p>
+    <button class="btn" type="submit">Save and sign in</button>
+    <button class="link" type="button" data-back>Back to sign in</button>
+  </form>
+</div>
+
+<div id="app" class="app" hidden>
+  <aside class="side">
+    <img src="/img/cb-logo.png" alt="CB Perfume" class="logo">
+    <nav id="nav">
+      <a href="#dashboard" data-view="dashboard">Dashboard</a>
+      <a href="#orders" data-view="orders">Orders <span class="badge" id="navToShip" hidden></span></a>
+      <a href="#products" data-view="products">Products &amp; stock</a>
+      <a href="#customers" data-view="customers">Customers</a>
+      <a href="#messages" data-view="messages">Messages <span class="badge" id="navMsgs" hidden></span></a>
+      <a href="/account.html">Admin logins</a>
+    </nav>
+    <div class="me"><span id="meName"></span><button id="logout" class="link">Sign out</button><a href="/store" class="link" target="_blank" rel="noopener">View store ↗</a></div>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<div id="dlg" class="dlg" hidden><div class="dlg-card"><button class="x" data-close aria-label="Close">×</button><div id="dlgBody"></div></div></div>
+<div id="toast" class="toast"></div>
+<script src="/admin.js"></script>
+</body>
+</html>

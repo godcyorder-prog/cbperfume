@@ -1,0 +1,21 @@
+{
+  "name": "cb-perfume-admin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CB Perfume admin panel (frontend). Talks to the cb-perfume-store backend.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "compression": "^1.7.4",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "helmet": "^8.0.0",
+    "http-proxy-middleware": "^3.0.3"
+  }
+}

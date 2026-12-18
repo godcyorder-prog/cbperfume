@@ -1,0 +1,33 @@
+# Render Blueprint: the backend (API + the shop website). The admin panel is on Vercel (admin-frontend/).
+# In Render: New -> Blueprint -> pick this GitHub repository. Render asks for the values marked sync: false.
+services:
+  - type: web
+    name: cb-perfume-store
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "true"
+      - key: NODE_VERSION
+        value: "20"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false # paste your Atlas connection string
+      - key: SITE_URL
+        sync: false # e.g. https://cb-perfume-store.onrender.com
+      - key: ADMIN_URL
+        sync: false # your Vercel admin address, e.g. https://cb-perfume-admin.vercel.app
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
