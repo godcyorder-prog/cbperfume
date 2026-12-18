@@ -258,6 +258,35 @@ footer{padding:12vh 6vw 4vh;border-top:1px solid var(--line)}
   .r-final{left:0;right:0;text-align:center;bottom:2.5vh;font-size:24px}.r-final em{display:inline}.r-final small{display:none}}
 
 /* NOTES WHEEL */
+/* LAB section: one photo, brought to life with light, bubbles and a falling drop (all positions are % of the photo) */
+.lab{position:relative;height:100vh;min-height:560px;overflow:hidden;background:#b69f86}
+.lab-frame{position:absolute;width:max(100vw,177.8vh);height:max(56.25vw,100vh);left:calc(50% - max(100vw,177.8vh) / 2);top:calc(50% - max(56.25vw,100vh) / 2);transform-origin:50% 48%}
+.lab-frame img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lab-glow{position:absolute;left:43%;top:28%;width:14%;height:44%;border-radius:30%;background:radial-gradient(closest-side,rgba(255,90,80,.55),rgba(255,60,60,0));mix-blend-mode:screen;animation:labGlow 4.5s ease-in-out infinite}
+@keyframes labGlow{0%,100%{opacity:.15;transform:scale(.96)}50%{opacity:.7;transform:scale(1.04)}}
+.lab-shine{position:absolute;left:42.4%;top:28.5%;width:15.6%;height:52%;overflow:hidden;border-radius:4% 4% 6% 6%}
+.lab-shine i{position:absolute;top:-10%;bottom:-10%;width:35%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,244,220,.55) 45%,rgba(255,255,255,.85) 50%,rgba(255,244,220,.55) 55%,transparent);transform:skewX(-14deg);mix-blend-mode:soft-light;animation:labShine 6s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes labShine{0%,55%{left:-60%}100%{left:130%}}
+.lab-drop{position:absolute;left:43.4%;top:30.2%;width:.45%;aspect-ratio:3/4;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 35% 30%,#ffb3a6,#b3141c 70%);box-shadow:0 0 6px rgba(200,30,30,.6);animation:labDrop 2.6s ease-in infinite}
+@keyframes labDrop{0%,20%{transform:translate(0,0) scale(.3);opacity:0}30%{transform:translate(0,0) scale(1);opacity:1}75%{transform:translate(40%,520%) scale(1);opacity:1}82%,100%{transform:translate(40%,560%) scale(1.6,.4);opacity:0}}
+.bub{position:absolute;width:.42%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,246,225,.85);background:rgba(255,236,190,.25);opacity:0;animation:labBub 3.9s ease-out infinite;animation-delay:var(--d)}
+@keyframes labBub{0%{transform:translate(0,0) scale(.4);opacity:0}15%{opacity:.95}100%{transform:translate(var(--x),-1100%) scale(1.3);opacity:0}}
+.lab::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(30,18,10,.72) 0%,rgba(30,18,10,.25) 32%,transparent 55%);pointer-events:none}
+.lab-copy{position:absolute;left:0;right:0;bottom:8vh;z-index:2;text-align:center;color:#fff;padding:0 6vw}
+.lab-copy .eyebrow{color:#f0d9ac}
+.lab-copy h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.6vw,72px);line-height:1.02;margin:14px auto 26px;max-width:900px}
+.lab-copy h2 em{color:#f0d9ac}
+.lab-copy h2 .w{display:inline-block}
+.lab-btn{display:inline-block;background:#fff;color:#221a14;border-radius:40px;padding:16px 40px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;transition:background .3s,color .3s}
+.lab-btn:hover{background:var(--gold);color:#fff}
+@media (max-width:700px){
+  .lab{height:auto;min-height:0;aspect-ratio:3/4.1}
+  .lab-frame{width:235vw;height:132vw;left:calc(50% - 117.5vw);top:0}
+  .lab::after{background:linear-gradient(to top,rgba(30,18,10,.85) 0%,rgba(30,18,10,.35) 30%,transparent 50%)}
+  .lab-copy{bottom:5vh}
+  .lab-copy h2{font-size:30px;margin:10px auto 18px}
+  .lab-btn{padding:13px 32px}}
+@media (prefers-reduced-motion:reduce){.lab-glow,.lab-shine i,.lab-drop,.bub{animation:none;opacity:0}}
 .notes-sec{height:100vh;overflow:hidden;background:radial-gradient(45% 55% at 50% 50%,#fff7ec,#f1e5d5 85%)}
 .notes-head{position:absolute;top:15vh;left:5vw;z-index:3;max-width:300px}
 .notes-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.6vw,56px);line-height:1.02;margin-top:14px}
@@ -510,6 +539,22 @@ header.site.solid .logo img{height:40px}
     <div class="ring"></div><div class="ring r2"></div><div class="pointer"></div>
     <div class="spin" id="spin"></div>
     <div class="w-center"><div class="big" id="wBig"></div><div class="fam" id="wFam"></div><h3 id="wName"></h3><p id="wDesc"></p><div class="in" id="wIn"></div></div>
+  </div>
+</section>
+
+<!-- LAB: the perfumers at work -->
+<section class="lab" id="lab" aria-label="Customize your character in fragrance">
+  <div class="lab-frame">
+    <picture><source media="(max-width:700px)" srcset="/img/lab-perfumers-sm.webp"><img src="/img/lab-perfumers.webp" alt="Tiny perfumers in lab coats working on a giant CB Perfume bottle" loading="lazy" decoding="async"></picture>
+    <span class="lab-glow" aria-hidden="true"></span>
+    <span class="lab-shine" aria-hidden="true"><i></i></span>
+    <span class="lab-drop" aria-hidden="true"></span>
+    <span class="lab-bubbles" aria-hidden="true"><i class="bub" style="left:44%;top:76%;--d:0.0s;--x:-6px"></i><i class="bub" style="left:44%;top:76%;--d:1.3s;--x:0px"></i><i class="bub" style="left:44%;top:76%;--d:2.6s;--x:6px"></i><i class="bub" style="left:47.6%;top:78%;--d:0.7s;--x:-6px"></i><i class="bub" style="left:47.6%;top:78%;--d:2.0s;--x:0px"></i><i class="bub" style="left:47.6%;top:78%;--d:3.3s;--x:6px"></i><i class="bub" style="left:50.5%;top:84%;--d:1.4s;--x:-6px"></i><i class="bub" style="left:50.5%;top:84%;--d:2.7s;--x:0px"></i><i class="bub" style="left:50.5%;top:84%;--d:4.0s;--x:6px"></i><i class="bub" style="left:62.6%;top:54%;--d:2.1s;--x:-6px"></i><i class="bub" style="left:62.6%;top:54%;--d:3.4s;--x:0px"></i><i class="bub" style="left:62.6%;top:54%;--d:4.7s;--x:6px"></i><i class="bub" style="left:56%;top:70%;--d:2.8s;--x:-6px"></i><i class="bub" style="left:56%;top:70%;--d:4.1s;--x:0px"></i><i class="bub" style="left:56%;top:70%;--d:5.4s;--x:6px"></i></span>
+  </div>
+  <div class="lab-copy">
+    <div class="eyebrow">Made by hand, for you</div>
+    <h2 id="labTitle">Customize your character <em>in fragrance</em></h2>
+    <a class="lab-btn" href="https://ai.cbperfume.in/" data-hover>Explore</a>
   </div>
 </section>
 

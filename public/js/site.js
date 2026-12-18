@@ -393,6 +393,15 @@ if(window.gsap && window.ScrollTrigger){
       const i=Math.max(0,Math.min(nIng-1,Math.round(-r/step)));if(i!==curNote){curNote=i;setNote(i);gsap.fromTo('.w-center',{opacity:.3,scale:.96},{opacity:1,scale:1,duration:.5});}}});
   document.getElementById('spin').addEventListener('click',e=>{const it=e.target.closest('.ing');if(!it)return;
     const st=wst.scrollTrigger,y=st.start+(+it.dataset.i/(nIng-1))*(st.end-st.start);window.__lenis?window.__lenis.scrollTo(y):scrollTo({top:y,behavior:'smooth'});});
+  // lab: the camera slowly moves in towards the bottle while you scroll; the title arrives word by word
+  gsap.fromTo('.lab-frame',{scale:1.02},{scale:1.16,ease:'none',transformOrigin:'50% 48%',scrollTrigger:{trigger:'.lab',start:'top bottom',end:'bottom top',scrub:true}});
+  const labTitle=document.getElementById('labTitle');
+  if(labTitle){
+    labTitle.querySelectorAll('em').forEach(em=>{em.innerHTML=em.textContent.split(' ').map(w=>'<span class="w">'+w+'</span>').join(' ');});
+    [...labTitle.childNodes].forEach(n=>{if(n.nodeType===3&&n.textContent.trim()){const f=document.createElement('span');f.innerHTML=n.textContent.split(/(\s+)/).map(w=>w.trim()?'<span class="w">'+w+'</span>':w).join('');n.replaceWith(...f.childNodes);}});
+    gsap.from('#labTitle .w',{yPercent:60,opacity:0,stagger:.08,duration:1,ease:'expo.out',scrollTrigger:{trigger:'.lab',start:'top 45%',toggleActions:'play none none reverse'}});
+    gsap.from('.lab-copy .eyebrow, .lab-btn',{y:24,opacity:0,stagger:.5,duration:.9,ease:'expo.out',scrollTrigger:{trigger:'.lab',start:'top 45%',toggleActions:'play none none reverse'}});
+  }
   gsap.from('.notes-head > *',{y:40,opacity:0,stagger:.1,duration:1,ease:'expo.out',scrollTrigger:{trigger:'.notes-sec',start:'top 60%'}});
 
   // hero orbs: drift, mouse parallax, scroll scatter
