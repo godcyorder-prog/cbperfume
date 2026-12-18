@@ -351,6 +351,42 @@ footer{padding:12vh 6vw 4vh;border-top:1px solid var(--line)}
 
 /* SHOP */
 .shop{padding:18vh 5vw 14vh}
+/* delivery scene */
+.deliver{position:relative;height:300px;max-width:1000px;margin:-8vh auto 5vh;overflow:hidden}
+.dv-road{position:absolute;left:0;right:0;bottom:20px;height:2px;background:repeating-linear-gradient(90deg,rgba(140,106,51,.45) 0 26px,transparent 26px 44px);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.dv-ride{position:absolute;left:50%;bottom:14px;width:330px;margin-left:-165px;transform:translateX(-120vw)}
+.dv-svg{width:330px;height:200px;overflow:visible}
+.dv-svg *{transform-box:fill-box}
+.dv-wheel{transform-origin:center}
+.dv-buddy{transform:translateY(62px)}
+.dv-lid{transform-origin:0% 100%}
+.dv-wave{transform-origin:0% 100%}
+.dv-puffs circle{fill:rgba(140,106,51,.25);opacity:0}
+.dv-follow{position:absolute;left:-10px;top:-62px;display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:40px;color:#fff;font-size:12.5px;font-weight:600;letter-spacing:.06em;white-space:nowrap;background:linear-gradient(45deg,#f9a03f,#e1306c 50%,#833ab4);box-shadow:0 14px 30px -10px rgba(225,48,108,.6);transform:scale(0);transform-origin:50% 100%;transition:filter .3s}
+.dv-follow:hover{filter:brightness(1.08)}
+.dv-follow svg{width:18px;height:18px}
+.dv-follow::after{content:"";position:absolute;left:96px;bottom:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#c9306f}
+.deliver.play .dv-ride{animation:dvDrive 2.2s cubic-bezier(.2,.75,.25,1) forwards}
+.deliver.play .dv-wheel{animation:dvSpin .45s linear 5}
+.deliver.play .dv-puffs circle{animation:dvPuff .6s ease-out 3}
+.deliver.play .dv-puffs circle:nth-child(2){animation-delay:.2s}
+.deliver.play .dv-puffs circle:nth-child(3){animation-delay:.4s}
+.deliver.play .dv-head{animation:dvNod .5s ease-in-out 2.3s 2}
+.deliver.play .dv-lid{animation:dvLid .5s cubic-bezier(.3,1.6,.5,1) 2.2s forwards}
+.deliver.play .dv-buddy{animation:dvJump .7s cubic-bezier(.3,1.5,.5,1) 2.5s forwards}
+.deliver.play .dv-wave{animation:dvWave .6s ease-in-out 3.2s infinite alternate}
+.deliver.play .dv-follow{animation:dvPop .55s cubic-bezier(.3,1.7,.5,1) 3s forwards,dvFloat 2.4s ease-in-out 3.6s infinite}
+@keyframes dvDrive{0%{transform:translateX(-120vw)}85%{transform:translateX(14px)}100%{transform:translateX(0)}}
+@keyframes dvSpin{to{transform:rotate(360deg)}}
+@keyframes dvPuff{0%{opacity:.9;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(-26px,-10px) scale(1.6)}}
+@keyframes dvNod{50%{transform:rotate(-8deg)}}
+@keyframes dvLid{to{transform:rotate(-115deg)}}
+@keyframes dvJump{0%{transform:translateY(62px)}100%{transform:translateY(0)}}
+@keyframes dvWave{from{transform:rotate(0)}to{transform:rotate(-35deg)}}
+@keyframes dvPop{to{transform:scale(1)}}
+@keyframes dvFloat{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1) translateY(-6px)}}
+@media (max-width:520px){.deliver{height:250px;margin-top:-10vh}.dv-ride{transform-origin:50% 100%;scale:.82}}
+@media (prefers-reduced-motion:reduce){.dv-ride{transform:none!important;animation:none!important}.dv-buddy{transform:none}.dv-lid{transform:rotate(-115deg)}.dv-follow{transform:none}}
 .shop-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:30px;margin-bottom:7vh}
 .shop-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5.6vw,88px);line-height:.95}
 .shop-head h2 em{color:var(--gold-2)}
@@ -502,6 +538,55 @@ footer{padding:12vh 6vw 4vh;border-top:1px solid var(--line)}
 
 <!-- SHOP -->
 <section class="shop" id="shop">
+  <!-- delivery scene: scooter rides in, the parcel opens, the CB bottle pops out with the Instagram button -->
+  <div class="deliver" id="deliver">
+    <div class="dv-road"></div>
+    <div class="dv-ride">
+      <svg class="dv-svg" viewBox="0 0 330 200" aria-hidden="true">
+  <ellipse cx="165" cy="192" rx="130" ry="6" fill="rgba(60,40,20,.15)"/>
+  <g class="dv-puffs"><circle cx="30" cy="160" r="7"/><circle cx="18" cy="152" r="5"/><circle cx="8" cy="146" r="3.5"/></g>
+  <!-- cartoon perfume bottle, hidden inside the box until it jumps out -->
+  <g class="dv-buddy">
+    <rect x="76" y="18" width="18" height="12" rx="3" fill="#c9a25e"/>
+    <rect x="80" y="28" width="10" height="6" fill="#8c6a33"/>
+    <rect x="64" y="33" width="42" height="46" rx="12" fill="#f6dfae" stroke="#c9a25e" stroke-width="2.5"/>
+    <rect x="72" y="52" width="26" height="18" rx="4" fill="#e7c27a"/>
+    <text x="85" y="65" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="700" fill="#5a3f17">CB</text>
+    <circle cx="77" cy="44" r="2.6" fill="#221a14"/><circle cx="93" cy="44" r="2.6" fill="#221a14"/>
+    <path d="M79 48q6 5 12 0" stroke="#221a14" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <circle cx="72" cy="48" r="2.6" fill="#f1a99a" opacity=".8"/><circle cx="98" cy="48" r="2.6" fill="#f1a99a" opacity=".8"/>
+    <path class="dv-wave" d="M106 50 L120 30" stroke="#c9a25e" stroke-width="4" stroke-linecap="round"/>
+    <path d="M64 52 L54 40" stroke="#c9a25e" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- parcel box -->
+  <rect x="44" y="78" width="82" height="52" rx="6" fill="#8c6a33"/>
+  <rect x="44" y="78" width="82" height="52" rx="6" fill="url(#dvBox)"/>
+  <path d="M85 78v52" stroke="#6b4f22" stroke-width="3"/>
+  <text x="85" y="112" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="17" fill="#f6dfae">CB</text>
+  <rect class="dv-lid" x="40" y="70" width="90" height="11" rx="3" fill="#a07a3c"/>
+  <!-- scooter -->
+  <g class="dv-wheel"><circle cx="84" cy="168" r="22" fill="#2a1f18"/><circle cx="84" cy="168" r="12" fill="#e9d6b4"/><path d="M72 168h24M84 156v24M75.5 159.5l17 17M92.5 159.5l-17 17" stroke="#8c6a33" stroke-width="2.2"/><circle cx="84" cy="168" r="3.5" fill="#8c6a33"/></g><g class="dv-wheel"><circle cx="258" cy="168" r="22" fill="#2a1f18"/><circle cx="258" cy="168" r="12" fill="#e9d6b4"/><path d="M246 168h24M258 156v24M249.5 159.5l17 17M266.5 159.5l-17 17" stroke="#8c6a33" stroke-width="2.2"/><circle cx="258" cy="168" r="3.5" fill="#8c6a33"/></g>
+  <path d="M56 150 Q58 128 92 128 L200 128 Q214 128 222 140 L246 158 L246 164 L70 164 Q56 164 56 150Z" fill="#c9a25e"/>
+  <path d="M70 150 L236 150" stroke="#f6dfae" stroke-width="2" opacity=".7"/>
+  <path d="M224 144 L248 82" stroke="#5a3f17" stroke-width="6" stroke-linecap="round"/>
+  <path d="M236 80 L264 76" stroke="#221a14" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="254" cy="100" r="8" fill="#fff6d8" stroke="#c9a25e" stroke-width="3"/>
+  <rect x="130" y="118" width="58" height="12" rx="6" fill="#221a14"/>
+  <!-- rider -->
+  <path d="M152 120 L190 140 L204 160" stroke="#3a2c22" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <ellipse cx="204" cy="162" rx="11" ry="5" fill="#221a14"/>
+  <path d="M138 122 Q132 86 160 78 Q184 74 186 100 L178 122Z" fill="#221a14"/>
+  <path d="M170 90 L208 92 L238 80" stroke="#221a14" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="240" cy="79" r="5" fill="#f2c9a0"/>
+  <g class="dv-head"><circle cx="166" cy="56" r="19" fill="#f2c9a0"/>
+    <path d="M146 56 Q146 32 168 32 Q190 32 188 54 L146 56Z" fill="#c9a25e"/>
+    <path d="M180 42 Q192 46 190 56 L178 54Z" fill="#fff6d8" opacity=".85"/>
+    <circle cx="176" cy="61" r="2.3" fill="#221a14"/><path d="M172 68 q5 3 9 0" stroke="#221a14" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+  <defs><linearGradient id="dvBox" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b58a45" stop-opacity=".9"/><stop offset="1" stop-color="#8c6a33" stop-opacity="0"/></linearGradient></defs>
+</svg>
+      <a class="dv-follow" href="https://www.instagram.com/cbperfume/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg>Follow @cbperfume</a>
+    </div>
+  </div>
   <div class="shop-head">
     <div><div class="eyebrow">Exclusive to your character</div><h2 style="margin-top:16px">Our <em>fragrances</em></h2></div>
     <div class="tabs" id="tabs"><button class="on">All</button><button>Woody</button><button>Oriental</button><button>Floral</button><button>Fruity</button><button>Fresh</button></div>
