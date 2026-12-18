@@ -95,6 +95,18 @@ function createApp() {
     })
   );
 
+  // Perfume Studio: build your own fragrance. Products are included so it can suggest the closest CB perfume.
+  const createPath = path.join(PUBLIC, 'create.html');
+  app.get(
+    '/create',
+    ah(async (_req, res) => {
+      const html = fs.readFileSync(createPath, 'utf8');
+      const products = await storefrontProducts();
+      res.set('Cache-Control', 'no-cache');
+      res.type('html').send(html.replace('<!--PRODUCTS_DATA-->', `<script id="products-data" type="application/json">${safeJson(products)}</script>`));
+    })
+  );
+
   // One page per perfume: /perfume/<slug>. Unknown or hidden perfumes go back to the shop.
   const perfumePath = path.join(PUBLIC, 'perfume.html');
   const escHtml = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

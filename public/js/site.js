@@ -220,6 +220,16 @@ document.getElementById('tabs').addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b) return;
   document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b)); renderGrid(b.textContent);
 });
+/* lab: a live mini demo of the Perfume Studio, cycling through blends */
+(()=>{const d=document.getElementById('labDemo');if(!d)return;
+  const B=[[['rose','saffron','oud'],'Velvet Ember',['#f0b3a6','#c0542f','#4a2a16']],[['orange','lavender','sandal'],'Morning Linen',['#fff1b8','#b9a6dc','#d8b98c']],[['jasmine','vanilla','peony'],'Silk Promise',['#fbf3e0','#f2d39b','#f1b6c4']],[['cinnamon','oud','vanilla'],'Midnight Spice',['#e8a25f','#8c4a1e','#3a2214']]];
+  let k=0;const ns=d.querySelectorAll('.ld-n');
+  const show=()=>{const [keys,name,c]=B[k%B.length];k++;
+    keys.forEach((key,i)=>{ns[i].querySelector('i').style.backgroundImage='url('+IMG(ING[key].id)+')';ns[i].querySelector('span').textContent=ING[key].n;});
+    ['ldA','ldB','ldC'].forEach((id,i)=>document.getElementById(id).setAttribute('stop-color',c[i]));
+    d.querySelector('.ld-name').textContent='“'+name+'”';d.classList.remove('swap');void d.offsetWidth;d.classList.add('swap');};
+  show();setInterval(()=>{if(!document.hidden)show();},3600);})();
+
 /* delivery scene: play when it scrolls into view, reset once it is fully out of view */
 (()=>{const d=document.getElementById('deliver');if(!d||!('IntersectionObserver' in window)){if(d)d.classList.add('play');return;}
   new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.5)d.classList.add('play');else if(!e.isIntersecting)d.classList.remove('play');}),{threshold:[0,.5]}).observe(d);})();
