@@ -170,13 +170,13 @@ const chars=[
 ].filter(c=>PBY(c.p)).map(c=>({...c,...PBY(c.p)}));
 document.getElementById('hTrack').innerHTML=chars.map((c,i)=>`
   <div class="panel" data-bg="${c.bg}">
-    <div class="art"><div class="halo" style="background:${c.halo}"></div><div class="pc" style="background-image:url('${PIMG(c.img)}')"></div></div>
+    <div class="art"><div class="halo" style="background:${c.halo}"></div><a class="pc" href="/perfume/${c.slug}" aria-label="View ${c.n}" style="background-image:url('${PIMG(c.img)}')"></a></div>
     <div class="info">
       <div class="num">0${i+1} — Character · ${c.n}</div>
       <h3>${c.t}</h3>
       <p class="desc">${c.d}</p>
       <div class="notes">${c.notes.map(x=>`<span>${x}</span>`).join('')}</div>
-      <a class="btn" href="#shop" data-hover>Shop ${c.n} →</a>
+      <a class="btn" href="/perfume/${c.slug}" data-hover>Shop ${c.n} →</a>
     </div>
   </div>`).join('');
 
@@ -463,7 +463,7 @@ if(window.gsap && window.ScrollTrigger){
         document.getElementById('cNum').textContent='0'+(i+1);sec.style.backgroundColor=panels[i].dataset.bg;}}});
   panels.forEach(p=>{
     gsap.from(p.querySelector('.pc'),{rotate:-14,yPercent:20,opacity:0,ease:'none',scrollTrigger:{trigger:p,containerAnimation:hTween,start:'left 85%',end:'left 25%',scrub:true}});
-    gsap.from(p.querySelectorAll('.info > *'),{x:120,opacity:0,stagger:.1,ease:'none',scrollTrigger:{trigger:p,containerAnimation:hTween,start:'left 75%',end:'left 20%',scrub:true}});
+    p.querySelectorAll('.info > *').forEach((el,k)=>gsap.fromTo(el,{x:120,opacity:0},{x:0,opacity:1,ease:'none',scrollTrigger:{trigger:p,containerAnimation:hTween,start:'left '+(80-k*4)+'%',end:'left '+(36-k*4)+'%',scrub:true}}));
   });
 
   // families intro
@@ -503,7 +503,7 @@ if(window.gsap && window.ScrollTrigger){
   const safe=f=>{try{f()}catch(e){console.warn('anim skipped',e)}};
   safe(()=>{ // headings rise out of a mask
     gsap.utils.toArray('.shop-head h2, .r-head h2, .characters .head h2, .o-txt h3').forEach(h=>{
-      gsap.fromTo(h,{clipPath:'inset(0% 0% 100% 0%)',y:50},{clipPath:'inset(0% 0% 0% 0%)',y:0,duration:1.3,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 88%'}});});
+      gsap.fromTo(h,{clipPath:'inset(-10% -5% 100% -5%)',y:50},{clipPath:'inset(-10% -5% -30% -5%)',y:0,duration:1.3,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 88%'}});});
   });
   safe(()=>{ // offer photo wipes open, vials rise
     gsap.fromTo('.o-ph',{clipPath:'inset(100% 0% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:1.4,ease:'expo.inOut',scrollTrigger:{trigger:'.offer',start:'top 75%'}});
