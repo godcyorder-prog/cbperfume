@@ -542,7 +542,7 @@
   if (anchorBtn) {
     anchorBtn.insertAdjacentHTML(
       'beforebegin',
-      '<button class="icon-btn cb-quick-btn" id="cbQuickBtn" aria-label="Quick buy" title="Quick buy" data-hover>' + ICON_BOLT + '</button>' +
+      '<button class="cb-quick-btn" id="cbQuickBtn" aria-label="Quick buy" aria-expanded="false" aria-controls="cbQuick" data-hover>' + ICON_BOLT + '<span>Quick buy</span></button>' +
         '<button class="icon-btn cb-theme-btn" id="cbThemeBtn" aria-label="Switch to dark mode" title="Dark / light mode" data-hover></button>'
     );
   }
@@ -569,12 +569,14 @@
 
   document.body.insertAdjacentHTML(
     'beforeend',
-    '<aside class="cb-drawer cb-quick" id="cbQuick" aria-label="Quick buy" aria-hidden="true">' +
-      '<header><div><h3>Quick buy</h3><p class="cb-sub cb-quick-sub">Pick a perfume and size. Buy in two taps.</p></div><button class="cb-x" data-close aria-label="Close">×</button></header>' +
+    '<section class="cb-qpop" id="cbQuick" role="dialog" aria-label="Quick buy" hidden>' +
+      '<div class="cb-qpop-head"><div><b>⚡ Quick buy</b><small>Swipe, pick a size, buy in two taps</small></div><button class="cb-x" data-qclose aria-label="Close">×</button></div>' +
       '<div class="cb-quick-tools"><input id="cbQuickSearch" type="search" placeholder="Search perfume or note…" autocomplete="off" aria-label="Search perfumes"><div class="cb-quick-fams" id="cbQuickFams"></div></div>' +
-      '<div class="cb-drawer-body" id="cbQuickBody"></div></aside>'
+      '<div class="cb-qtrack" id="cbQuickBody"></div>' +
+      '<div class="cb-qhint" id="cbQuickHint">← swipe →</div></section>'
   );
   const quick = $('#cbQuick');
+  const track = $('#cbQuickBody');
   const qState = { q: '', fam: 'All', size: {} };
   const fams = ['All', ...new Set(catalog.map((p) => p.f).filter(Boolean))];
   $('#cbQuickFams').innerHTML = fams.map((f) => '<button data-fam="' + esc(f) + '"' + (f === 'All' ? ' class="on"' : '') + '>' + esc(f) + '</button>').join('');
@@ -584,43 +586,60 @@
     const list = catalog.filter(
       (p) => (qState.fam === 'All' || p.f === qState.fam) && (!q || (p.n + ' ' + p.f + ' ' + (p.notes || []).join(' ')).toLowerCase().includes(q))
     );
-    $('#cbQuickBody').innerHTML = list.length
+    track.innerHTML = list.length
       ? list
           .map((p) => {
             const vs = inStock(p);
             const sel = qState.size[p.slug] || (vs[0] && vs[0].size);
             const v = (p.variants || []).find((x) => x.size === sel) || {};
             return (
-              '<div class="cb-qi" data-slug="' + esc(p.slug) + '">' +
-              '<a class="cb-thumb" href="/perfume/' + esc(p.slug) + '" style="background-image:url(\'' + esc(p.img || '') + '\')" aria-label="' + esc(p.n) + '"></a>' +
-              '<div class="cb-qi-info"><b>' + esc(p.n) + '</b><small>' + esc(p.f || '') + ' · ★ ' + Number(p.rating || 5).toFixed(1) + '</small>' +
+              '<article class="cb-qc" data-slug="' + esc(p.slug) + '">' +
+              '<a class="cb-qc-ph" href="/perfume/' + esc(p.slug) + '" draggable="false" style="background-image:url(\'' + esc(p.img || '') + '\')" aria-label="' + esc(p.n) + '"><i>★ ' + Number(p.rating || 5).toFixed(1) + '</i></a>' +
+              '<b>' + esc(p.n) + '</b><small>' + esc(p.f || '') + '</small>' +
               (vs.length
-                ? '<div class="cb-qi-sizes">' + vs.map((x) => '<button data-size="' + esc(x.size) + '"' + (x.size === sel ? ' class="on"' : '') + '>' + esc(x.size) + '</button>').join('') + '</div>'
+                ? '<div class="cb-qi-sizes">' + vs.map((x) => '<button data-size="' + esc(x.size) + '"' + (x.size === sel ? ' class="on"' : '') + '>' + esc(x.size) + '</button>').join('') + '</div>' +
+                  '<div class="cb-qc-price">' + inr(v.price || p.p) + '</div>' +
+                  '<button class="cb-btn cb-sm cb-qc-buy" data-buy>Buy now</button><button class="cb-link cb-qi-add" data-add>Add to bag</button>'
                 : '<small class="cb-qi-out">Out of stock</small>') +
-              '</div>' +
-              '<div class="cb-qi-buy"><span>' + inr(v.price || p.p) + '</span>' +
-              (vs.length ? '<button class="cb-btn cb-sm" data-buy>Buy now</button><button class="cb-link cb-qi-add" data-add>Add to bag</button>' : '') +
-              '</div></div>'
+              '</article>'
             );
           })
           .join('')
-      : '<div class="cb-empty"><p>No perfume matches “' + esc(qState.q) + '”.</p></div>';
+      : '<div class="cb-empty cb-qempty"><p>No perfume matches “' + esc(qState.q) + '”.</p></div>';
+    track.scrollLeft = 0;
+    $('#cbQuickHint').hidden = list.length < 3;
+  }
+  const quickBtn = $('#cbQuickBtn');
+  function placeQuick() {
+    if (!quickBtn || matchMedia('(max-width:620px)').matches) {
+      quick.style.top = quick.style.right = '';
+      return;
+    }
+    const r = quickBtn.getBoundingClientRect();
+    quick.style.top = Math.round(r.bottom + 14) + 'px';
+    quick.style.right = Math.max(12, Math.round(innerWidth - r.right - 60)) + 'px';
+    quick.style.setProperty('--arrow', Math.round(innerWidth - r.right - parseFloat(quick.style.right) + r.width / 2 - 8) + 'px');
   }
   function openQuick() {
     closeAll();
-    scrim.hidden = false;
-    quick.classList.add('open');
-    quick.setAttribute('aria-hidden', 'false');
-    document.documentElement.classList.add('cb-lock');
     renderQuick();
+    placeQuick();
+    quick.hidden = false;
+    requestAnimationFrame(() => quick.classList.add('open'));
+    if (quickBtn) quickBtn.setAttribute('aria-expanded', 'true');
   }
-  const closeQuick = () => {
+  function closeQuick() {
+    if (quick.hidden) return;
     quick.classList.remove('open');
-    quick.setAttribute('aria-hidden', 'true');
-  };
-  scrim.addEventListener('click', closeQuick);
+    if (quickBtn) quickBtn.setAttribute('aria-expanded', 'false');
+    setTimeout(() => {
+      if (!quick.classList.contains('open')) quick.hidden = true;
+    }, 300);
+  }
+  window.addEventListener('resize', () => !quick.hidden && placeQuick());
   document.addEventListener('click', (e) => {
-    if (e.target.closest('#cbQuick [data-close]')) closeQuick();
+    if (quick.hidden) return;
+    if (e.target.closest('[data-qclose]') || (!e.target.closest('#cbQuick') && !e.target.closest('#cbQuickBtn'))) closeQuick();
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeQuick();
@@ -636,15 +655,60 @@
     $('#cbQuickFams').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
     renderQuick();
   });
-  $('#cbQuickBody').addEventListener('click', (e) => {
-    const row = e.target.closest('.cb-qi');
-    if (!row) return;
-    const slug = row.dataset.slug;
+  // the page's smooth scroller must not steal sideways swipes inside the box
+  quick.setAttribute('data-lenis-prevent', '');
+  // mouse drag-to-swipe (touch swipes natively)
+  let drag = null;
+  track.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    drag = { x: e.clientX, left: track.scrollLeft, moved: false };
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (Math.abs(dx) > 4) {
+      drag.moved = true;
+      track.classList.add('dragging');
+    }
+    track.scrollLeft = drag.left - dx;
+  });
+  window.addEventListener('pointerup', () => {
+    if (!drag) return;
+    const moved = drag.moved;
+    drag = null;
+    track.classList.remove('dragging');
+    if (moved) {
+      const stop = (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+      };
+      track.addEventListener('click', stop, { capture: true, once: true });
+      setTimeout(() => track.removeEventListener('click', stop, { capture: true }), 50);
+    }
+  });
+  // mouse wheel scrolls the cards sideways
+  track.addEventListener(
+    'wheel',
+    (e) => {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        track.scrollLeft += e.deltaY;
+        e.preventDefault();
+      }
+    },
+    { passive: false }
+  );
+  track.addEventListener('click', (e) => {
+    const card = e.target.closest('.cb-qc');
+    if (!card) return;
+    const slug = card.dataset.slug;
     const p = bySlug(slug);
     const sb = e.target.closest('[data-size]');
     if (sb) {
       qState.size[slug] = sb.dataset.size;
-      return renderQuick();
+      const left = track.scrollLeft;
+      renderQuick();
+      track.scrollLeft = left;
+      return;
     }
     const size = qState.size[slug] || (inStock(p)[0] || {}).size;
     if (!size) return;
@@ -654,8 +718,10 @@
       openDrawer();
     } else if (e.target.closest('[data-add]')) add(slug, size, p.n);
   });
-  const quickBtn = $('#cbQuickBtn');
-  if (quickBtn) quickBtn.addEventListener('click', openQuick);
+  if (quickBtn) quickBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    quick.hidden ? openQuick() : closeQuick();
+  });
 
   /* ---------- boot ---------- */
   window.CBStore = { add, api, toggleWish, openBag: openDrawer, account, openQuick };
