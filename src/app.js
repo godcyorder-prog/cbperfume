@@ -14,12 +14,13 @@ const authRoutes = require('./routes/auth');
 const shop = require('./routes/shop');
 const formRoutes = require('./routes/forms');
 const reviewRoutes = require('./routes/reviews');
+const Review = require('./models/Review');
 const adminRoutes = require('./routes/admin');
 
 const PUBLIC = path.join(__dirname, '..', 'public');
 
 // Turn a DB product into the shape the storefront script expects.
-function toStorefront(p) {
+function toStorefront(p, rating) {
   const v = p.variants[0];
   return {
     id: p._id.toString(),
@@ -32,14 +33,26 @@ function toStorefront(p) {
     d: p.description,
     isNew: p.isLatest,
     reviews: p.reviewCount,
+    rating: rating || 5, // average of customer reviews; 5 until the first review arrives
     p: v ? v.price : 0,
     o: v && v.mrp ? v.mrp : null,
     variants: p.variants.map((x) => ({ size: x.size, price: x.price, mrp: x.mrp || null, inStock: x.stock > 0, low: x.stock > 0 && x.stock <= 5 ? x.stock : null })),
   };
 }
 
+// Average star rating per product, from customers' reviews.
+async function ratings() {
+  const rows = await Review.aggregate([{ $group: { _id: '$product', avg: { $avg: '$rating' } } }]);
+  return new Map(rows.map((x) => [String(x._id), Math.round(x.avg * 10) / 10]));
+}
+
 // JSON inside <script type="application/json"> must not be able to close the tag.
 const safeJson = (obj) => JSON.stringify(obj).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
+
+async function storefrontProducts() {
+  const [list, rate] = await Promise.all([shop.activeProducts(), ratings()]);
+  return list.map((p) => toStorefront(p, rate.get(p._id.toString())));
+}
 
 function createApp() {
   const app = express();
@@ -76,7 +89,7 @@ function createApp() {
     ['/', '/index.html'],
     ah(async (_req, res) => {
       const html = fs.readFileSync(indexPath, 'utf8');
-      const products = (await shop.activeProducts()).map(toStorefront);
+      const products = await storefrontProducts();
       res.set('Cache-Control', 'no-cache');
       res.type('html').send(html.replace('<!--PRODUCTS_DATA-->', `<script id="products-data" type="application/json">${safeJson(products)}</script>`));
     })
@@ -88,7 +101,7 @@ function createApp() {
   app.get(
     '/perfume/:slug',
     ah(async (req, res) => {
-      const products = (await shop.activeProducts()).map(toStorefront);
+      const products = await storefrontProducts();
       const p = products.find((x) => x.slug === String(req.params.slug).toLowerCase());
       if (!p) return res.redirect(302, '/#shop');
       const html = fs.readFileSync(perfumePath, 'utf8');

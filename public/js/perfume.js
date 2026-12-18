@@ -36,7 +36,7 @@
       <div class="pp-info pp-in" style="animation-delay:.12s">
         <div class="eyebrow">${esc(p.f)} · Extrait de parfum</div>
         <h1>${esc(p.n)}</h1>
-        <div class="pp-rev"><b>★★★★★</b>${esc(p.reviews ?? 0)} reviews</div>
+        <div class="pp-rev"><b class="st" style="--r:${(p.rating || 5) / 5 * 100}%">★★★★★</b>${esc(p.rating || 5)} · ${esc(p.reviews ?? 0)} reviews</div>
         <div class="pp-price" id="ppPrice"></div>
         <div class="pp-tax">Inclusive of all taxes</div>
         <div class="pp-label">Size</div>

@@ -201,7 +201,7 @@ function renderGrid(filter){
   <div class="prod" data-url="${esc(url)}">
     <div class="ph" style="background-image:url('${PIMG(x.img)}')">
       <div class="cap">
-        <div class="cap-l"><h4><a href="${esc(url)}">${esc(x.n)}</a></h4><div class="sub">${esc(x.f)} · ${esc((x.notes||[]).slice(0,2).join(', '))}</div></div>
+        <div class="cap-l"><h4><a href="${esc(url)}">${esc(x.n)}</a></h4><div class="rate" aria-label="Rated ${x.rating||5} out of 5"><span class="st" style="--r:${(x.rating||5)/5*100}%">★★★★★</span>${x.reviews?`<i>(${x.reviews})</i>`:''}</div><div class="sub">${esc(x.f)} · ${esc((x.notes||[]).slice(0,2).join(', '))}</div></div>
         <div class="price">${inr(x.p)}${x.o?`<s>${inr(x.o)}</s>`:''}</div>
       </div>
       <button class="add" data-name="${esc(x.n)}" data-slug="${esc(x.slug)}" data-size="${esc(open?open.size:'')}" ${open?'':'disabled'}>${open?'Add to bag':'Sold out'}</button>
@@ -251,7 +251,7 @@ document.addEventListener('mouseover',e=>{cur.classList.toggle('big',!!e.target.
 
 /* nav hide / solid */
 let lastY=0;const nav=document.querySelector('header.site');
-window.addEventListener('scroll',()=>{const y=scrollY;nav.classList.toggle('solid',y>60);nav.classList.toggle('hide',y>lastY&&y>400);lastY=y},{passive:true});
+window.addEventListener('scroll',()=>{const y=scrollY;nav.classList.toggle('solid',y>60);lastY=y},{passive:true});
 
 /* ---------- animation ---------- */
 if(window.gsap && window.ScrollTrigger){
