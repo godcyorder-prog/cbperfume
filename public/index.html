@@ -123,6 +123,13 @@ section{position:relative}
 .scroll-cue i{width:1px;height:54px;background:linear-gradient(var(--gold),transparent);animation:cue 2.2s infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 @media (max-width:700px){.hero-title{top:13vh}.hero-meta p{display:none}}
+/* CB PERFUME wordmark: hidden at the top, revealed letter by letter as the hero is scrolled */
+.hero-mark{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:2;text-align:center;pointer-events:none;perspective:900px}
+.hm-word{font-family:var(--serif);font-weight:500;font-size:clamp(54px,12.5vw,210px);line-height:1;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:var(--ivory)}
+.hm-word .ch{display:inline-block;opacity:0;transform-origin:50% 100%;will-change:transform,opacity}
+.hm-cb .ch{font-style:italic;background:linear-gradient(100deg,#8c6a33 0%,#c9a25e 30%,#f1dfb4 45%,#c9a25e 60%,#8c6a33 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s ease-in-out infinite;padding-right:.04em}
+.hm-line{display:block;width:min(46vw,520px);height:1px;margin:2.4vh auto 2vh;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0)}
+.hm-tag{font-size:clamp(10px,1vw,13px);font-weight:500;letter-spacing:.5em;text-transform:uppercase;color:var(--gold-2);opacity:0}
 .hero-stage{position:absolute;left:50%;top:60%;width:clamp(170px,17vw,290px);aspect-ratio:3/4;transform:translate(-50%,-50%);z-index:3}
 .hcard{position:absolute;inset:0;border-radius:400px 400px 26px 26px;background-color:#eadbc8;background-size:cover;background-position:center;box-shadow:0 0 0 6px rgba(255,255,255,.85),0 30px 60px -10px rgba(110,75,30,.4);cursor:pointer;will-change:transform}
 .hcard::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.18),transparent 30%)}
@@ -478,6 +485,11 @@ header.site.solid .logo img{height:40px}
   <div class="hero-title">
     <h1 class="t-left">Character<em>,</em></h1>
     <h1 class="t-right"><em>Bottled.</em></h1>
+  </div>
+  <div class="hero-mark" id="heroMark" aria-hidden="true">
+    <div class="hm-word"><span class="hm-cb">CB</span> <span class="hm-pf">Perfume</span></div>
+    <i class="hm-line"></i>
+    <div class="hm-tag">Character based perfume</div>
   </div>
   <div class="hero-stage" id="heroStage"></div>
   <div class="hero-now" id="heroNow"><small id="hnFam">Woody</small><b id="hnName">Influence</b><span id="hnPrice"><s>₹2,400</s> ₹1,899</span><a href="#shop" class="hn-btn" data-hover>Shop now →</a></div>

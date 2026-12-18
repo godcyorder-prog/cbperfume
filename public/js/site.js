@@ -286,6 +286,7 @@ if(window.gsap && window.ScrollTrigger){
   // The scroll animation is built only after the intro has shown everything, so its starting point is the
   // visible state (built earlier, it recorded the intro's hidden state and left the hero empty when
   // scrolling back to the top). The pin is created now so the page layout never jumps.
+  document.querySelectorAll('#heroMark .hm-word > span').forEach(w=>{w.innerHTML=[...w.textContent].map(c=>'<span class="ch">'+c+'</span>').join('');});
   let heroTl=null;
   const heroST=ScrollTrigger.create({trigger:'.hero',start:'top top',end:'+=90%',pin:true,
     onUpdate:self=>{if(heroTl)gsap.to(heroTl,{progress:self.progress,duration:1,ease:'power3.out',overwrite:true});}});
@@ -297,7 +298,12 @@ if(window.gsap && window.ScrollTrigger){
       .to('.hero-now',{opacity:0,y:30},0)
       .to('.hero .glow',{scale:2.4,opacity:.3},0)
       .to('.hero-meta',{opacity:0,y:-40},0)
-      .to('.hero-stage',{y:300,opacity:0},.6);
+      .to('.hero-stage',{y:300,opacity:0},.6)
+      // CB PERFUME rises into the empty middle, one letter at a time, then the gold line and tagline
+      .fromTo('#heroMark .ch',{yPercent:110,rotationX:-80,opacity:0,filter:'blur(8px)'},{yPercent:0,rotationX:0,opacity:1,filter:'blur(0px)',stagger:.045,duration:.45,ease:'power3.out'},.42)
+      .fromTo('#heroMark .hm-word',{letterSpacing:'.3em'},{letterSpacing:'.04em',duration:.7,ease:'power2.out'},.42)
+      .to('#heroMark .hm-line',{scaleX:1,duration:.35},.85)
+      .fromTo('#heroMark .hm-tag',{opacity:0,y:14},{opacity:1,y:0,duration:.3},.95);
     heroTl.progress(heroST.progress);
   });
 
