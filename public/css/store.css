@@ -77,3 +77,83 @@
 .cb-note time{font-size:11px;color:var(--ivory-dim);white-space:nowrap}
 .cb-note-i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#f3eadc;color:var(--gold-2);font-size:14px}
 .cb-note.new .cb-note-i{background:var(--gold);color:#fff}
+
+/* ---------- quick buy panel ---------- */
+.cb-quick-sub{margin:4px 0 0;font-size:13px}
+.cb-quick header{align-items:flex-start}
+.cb-quick-tools{padding:0 26px 12px;display:grid;gap:12px}
+.cb-quick-tools input{font:inherit;font-size:15px;color:var(--ivory);background:#fff;border:1px solid rgba(34,26,20,.14);border-radius:40px;padding:12px 18px;outline:none}
+.cb-quick-tools input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(176,138,78,.15)}
+.cb-quick-fams{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.cb-quick-fams::-webkit-scrollbar{display:none}
+.cb-quick-fams button{flex:none;font:inherit;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--line);background:transparent;color:var(--ivory);padding:8px 14px;border-radius:30px;cursor:pointer}
+.cb-quick-fams button.on{background:var(--ivory);color:var(--ink);border-color:var(--ivory)}
+.cb-qi{display:grid;grid-template-columns:58px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.cb-qi .cb-thumb{width:58px;height:76px}
+.cb-qi-info b{display:block;font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.1}
+.cb-qi-info small{display:block;color:var(--ivory-dim);font-size:11.5px;margin-top:3px}
+.cb-qi-out{color:#9b3b1d!important}
+.cb-qi-sizes{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.cb-qi-sizes button{font:inherit;font-size:11px;border:1px solid var(--line);background:transparent;color:var(--ivory);padding:5px 10px;border-radius:20px;cursor:pointer}
+.cb-qi-sizes button.on{border-color:var(--gold);background:rgba(176,138,78,.14);color:var(--gold-2);font-weight:500}
+.cb-qi-buy{display:grid;justify-items:end;gap:6px;text-align:right}
+.cb-qi-buy span{font-weight:500;font-size:15px}
+.cb-qi-buy .cb-btn{white-space:nowrap}
+.cb-qi-add{margin:0;font-size:11.5px}
+@media (max-width:420px){.cb-qi{grid-template-columns:50px 1fr;}.cb-qi .cb-thumb{width:50px;height:66px}.cb-qi-buy{grid-column:2;grid-template-columns:auto auto auto;align-items:center;justify-content:start;justify-items:start}}
+
+/* ---------- dark mode ---------- */
+.cb-theme-anim,.cb-theme-anim *{transition:background-color .5s,color .5s,border-color .5s,box-shadow .5s!important}
+html[data-theme="dark"]{
+  --ink:#14100c; --ink-2:#1d1712; --ivory:#f1e7da; --ivory-dim:rgba(241,231,218,.66);
+  --gold:#c9a25e; --gold-2:#e2c389; --line:rgba(241,231,218,.14); --blush:#2b211a; --cream:#1d1712;
+  color-scheme:dark;
+}
+html[data-theme="dark"] body{background:radial-gradient(60% 50% at 20% 0%,#2a1f16,transparent 70%),var(--ink)}
+html[data-theme="dark"] body::after{opacity:.06}
+/* header */
+html[data-theme="dark"] nav{background:rgba(30,24,18,.72);border-color:rgba(241,231,218,.1);box-shadow:0 10px 40px rgba(0,0,0,.35),inset 0 0 0 1px rgba(201,162,94,.14)}
+html[data-theme="dark"] header.site.solid nav{background:rgba(30,24,18,.9)}
+html[data-theme="dark"] .nav-links a:hover{background:rgba(241,231,218,.08);box-shadow:none}
+html[data-theme="dark"] .nav-cta{background:rgba(201,162,94,.08)}
+html[data-theme="dark"] .menu-btn i{background:var(--ink)}
+html[data-theme="dark"] .logo img,html[data-theme="dark"] footer img[src*="cb-logo"]{filter:invert(1) hue-rotate(180deg) brightness(1.15);mix-blend-mode:normal}
+html[data-theme="dark"] .menu{background:radial-gradient(80% 80% at 80% 20%,#2a1f16,#14100c 70%)}
+html[data-theme="dark"] .m-photo span,html[data-theme="dark"] .m-quick a{background:rgba(30,24,18,.8)}
+/* buttons that are dark-on-light in light mode */
+html[data-theme="dark"] .hn-btn,html[data-theme="dark"] .prod .add,html[data-theme="dark"] .cb-btn,html[data-theme="dark"] .cb-tabs button.on,
+html[data-theme="dark"] .f-social a:hover,html[data-theme="dark"] .m-quick a:hover,html[data-theme="dark"] .cb-x:hover{color:var(--ink)}
+html[data-theme="dark"] .btn:hover{color:var(--ink)}
+html[data-theme="dark"] .prod .add:disabled{background:#4a3f35;color:#a99}
+/* home sections */
+html[data-theme="dark"] .hero{background:radial-gradient(60% 60% at 50% 55%,#2a2017 0%,#1a140f 55%,#120e0a 100%)}
+html[data-theme="dark"] .hero::before,html[data-theme="dark"] .hero::after{opacity:.25}
+html[data-theme="dark"] .hero-now,html[data-theme="dark"] .f-chip,html[data-theme="dark"] .prod .cap{background:rgba(30,24,18,.82);border-color:rgba(241,231,218,.12)}
+html[data-theme="dark"] .characters{background-color:#1a1410!important}
+html[data-theme="dark"] .ritual{background:radial-gradient(55% 70% at 50% 52%,#2a2017 0%,#1a140f 58%,#120e0a 100%)}
+html[data-theme="dark"] .notes-sec{background:radial-gradient(45% 55% at 50% 50%,#271d15,#120e0a 85%)}
+html[data-theme="dark"] .prod .ph::after{opacity:.25}
+/* bag, dialogs, quick buy */
+html[data-theme="dark"] .cb-drawer,html[data-theme="dark"] .cb-card{background:#1d1712;box-shadow:-30px 0 80px rgba(0,0,0,.5)}
+html[data-theme="dark"] .cb-scrim{background:rgba(0,0,0,.5)}
+html[data-theme="dark"] .cb-x,html[data-theme="dark"] .cb-qty button,html[data-theme="dark"] .cb-tabs button,
+html[data-theme="dark"] .cb-form input,html[data-theme="dark"] .cb-form textarea,html[data-theme="dark"] .cb-quick-tools input{background:#261e17;color:var(--ivory);border-color:rgba(241,231,218,.16)}
+html[data-theme="dark"] .cb-pill{background:#2e241c}
+html[data-theme="dark"] .cb-error{background:#3a1f17;color:#f0b8a4}
+html[data-theme="dark"] .cb-logged-in button[aria-label="Profile"]::after{box-shadow:0 0 0 2px var(--ink)}
+html[data-theme="dark"] .toast{background:var(--ivory);color:var(--ink)}
+/* dark: single perfume page */
+html[data-theme="dark"] .pp-sizes button,html[data-theme="dark"] .pp-qty,html[data-theme="dark"] .pp-perks div{background:#221b15;color:var(--ivory)}
+html[data-theme="dark"] .pp-qty button{color:var(--ivory)}
+html[data-theme="dark"] .pp-sizes button.on,html[data-theme="dark"] .pp-add{color:var(--ink)}
+/* dark: perfume studio */
+html[data-theme="dark"] .st-panel{background:rgba(30,24,18,.8);border-color:rgba(241,231,218,.1);box-shadow:0 30px 60px -40px rgba(0,0,0,.6)}
+html[data-theme="dark"] .st-seg button,html[data-theme="dark"] .st-field input,html[data-theme="dark"] .st-pyr div,html[data-theme="dark"] .st-match{background:#221b15;color:var(--ivory)}
+html[data-theme="dark"] .st-seg button.on,html[data-theme="dark"] .st-next,html[data-theme="dark"] .st-note.on::after{color:var(--ink)}
+html[data-theme="dark"] .st-seg button.on small{color:rgba(20,16,12,.65)}
+html[data-theme="dark"] .st-char.on{box-shadow:0 0 0 3px var(--ink),0 0 0 5px var(--gold)}
+html[data-theme="dark"] .st-note i{box-shadow:0 0 0 3px #2b221a,0 10px 20px rgba(0,0,0,.4)}
+html[data-theme="dark"] .st-note.on i{box-shadow:0 0 0 3px #2b221a,0 0 0 6px var(--gold),0 14px 30px rgba(201,162,94,.35)}
+html[data-theme="dark"] .st-btn:not(.ghost):not(.wa){color:var(--ink)}
+html[data-theme="dark"] .pp-sizes button.on,html[data-theme="dark"] .st-seg button.on{background:var(--ivory);border-color:var(--ivory);color:var(--ink)}
+@media (max-width:520px){.nav-right{gap:12px!important}}@media (max-width:380px){.nav-right{gap:9px!important}}

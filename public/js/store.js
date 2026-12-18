@@ -533,8 +533,132 @@
       mbody.querySelector('[data-tab="wish"]').click();
     });
 
+  /* ---------- quick buy + light/dark (icons next to Profile) ---------- */
+  const ICON_BOLT = '<svg viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg>';
+  const ICON_MOON = '<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+  const ICON_SUN = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  const isDark = () => document.documentElement.getAttribute('data-theme') === 'dark';
+  const anchorBtn = $('button[aria-label="Profile"]');
+  if (anchorBtn) {
+    anchorBtn.insertAdjacentHTML(
+      'beforebegin',
+      '<button class="icon-btn cb-quick-btn" id="cbQuickBtn" aria-label="Quick buy" title="Quick buy" data-hover>' + ICON_BOLT + '</button>' +
+        '<button class="icon-btn cb-theme-btn" id="cbThemeBtn" aria-label="Switch to dark mode" title="Dark / light mode" data-hover></button>'
+    );
+  }
+  const themeBtn = $('#cbThemeBtn');
+  const paintThemeBtn = () => {
+    if (!themeBtn) return;
+    themeBtn.innerHTML = isDark() ? ICON_SUN : ICON_MOON;
+    themeBtn.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
+  };
+  paintThemeBtn();
+  if (themeBtn)
+    themeBtn.addEventListener('click', () => {
+      const dark = !isDark();
+      const root = document.documentElement;
+      root.classList.add('cb-theme-anim');
+      if (dark) root.setAttribute('data-theme', 'dark');
+      else root.removeAttribute('data-theme');
+      try {
+        localStorage.setItem('cb_theme', dark ? 'dark' : 'light');
+      } catch {}
+      paintThemeBtn();
+      setTimeout(() => root.classList.remove('cb-theme-anim'), 700);
+    });
+
+  document.body.insertAdjacentHTML(
+    'beforeend',
+    '<aside class="cb-drawer cb-quick" id="cbQuick" aria-label="Quick buy" aria-hidden="true">' +
+      '<header><div><h3>Quick buy</h3><p class="cb-sub cb-quick-sub">Pick a perfume and size. Buy in two taps.</p></div><button class="cb-x" data-close aria-label="Close">×</button></header>' +
+      '<div class="cb-quick-tools"><input id="cbQuickSearch" type="search" placeholder="Search perfume or note…" autocomplete="off" aria-label="Search perfumes"><div class="cb-quick-fams" id="cbQuickFams"></div></div>' +
+      '<div class="cb-drawer-body" id="cbQuickBody"></div></aside>'
+  );
+  const quick = $('#cbQuick');
+  const qState = { q: '', fam: 'All', size: {} };
+  const fams = ['All', ...new Set(catalog.map((p) => p.f).filter(Boolean))];
+  $('#cbQuickFams').innerHTML = fams.map((f) => '<button data-fam="' + esc(f) + '"' + (f === 'All' ? ' class="on"' : '') + '>' + esc(f) + '</button>').join('');
+  const inStock = (p) => (p.variants || []).filter((v) => v.inStock);
+  function renderQuick() {
+    const q = qState.q.trim().toLowerCase();
+    const list = catalog.filter(
+      (p) => (qState.fam === 'All' || p.f === qState.fam) && (!q || (p.n + ' ' + p.f + ' ' + (p.notes || []).join(' ')).toLowerCase().includes(q))
+    );
+    $('#cbQuickBody').innerHTML = list.length
+      ? list
+          .map((p) => {
+            const vs = inStock(p);
+            const sel = qState.size[p.slug] || (vs[0] && vs[0].size);
+            const v = (p.variants || []).find((x) => x.size === sel) || {};
+            return (
+              '<div class="cb-qi" data-slug="' + esc(p.slug) + '">' +
+              '<a class="cb-thumb" href="/perfume/' + esc(p.slug) + '" style="background-image:url(\'' + esc(p.img || '') + '\')" aria-label="' + esc(p.n) + '"></a>' +
+              '<div class="cb-qi-info"><b>' + esc(p.n) + '</b><small>' + esc(p.f || '') + ' · ★ ' + Number(p.rating || 5).toFixed(1) + '</small>' +
+              (vs.length
+                ? '<div class="cb-qi-sizes">' + vs.map((x) => '<button data-size="' + esc(x.size) + '"' + (x.size === sel ? ' class="on"' : '') + '>' + esc(x.size) + '</button>').join('') + '</div>'
+                : '<small class="cb-qi-out">Out of stock</small>') +
+              '</div>' +
+              '<div class="cb-qi-buy"><span>' + inr(v.price || p.p) + '</span>' +
+              (vs.length ? '<button class="cb-btn cb-sm" data-buy>Buy now</button><button class="cb-link cb-qi-add" data-add>Add to bag</button>' : '') +
+              '</div></div>'
+            );
+          })
+          .join('')
+      : '<div class="cb-empty"><p>No perfume matches “' + esc(qState.q) + '”.</p></div>';
+  }
+  function openQuick() {
+    closeAll();
+    scrim.hidden = false;
+    quick.classList.add('open');
+    quick.setAttribute('aria-hidden', 'false');
+    document.documentElement.classList.add('cb-lock');
+    renderQuick();
+  }
+  const closeQuick = () => {
+    quick.classList.remove('open');
+    quick.setAttribute('aria-hidden', 'true');
+  };
+  scrim.addEventListener('click', closeQuick);
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('#cbQuick [data-close]')) closeQuick();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeQuick();
+  });
+  $('#cbQuickSearch').addEventListener('input', (e) => {
+    qState.q = e.target.value;
+    renderQuick();
+  });
+  $('#cbQuickFams').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-fam]');
+    if (!b) return;
+    qState.fam = b.dataset.fam;
+    $('#cbQuickFams').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+    renderQuick();
+  });
+  $('#cbQuickBody').addEventListener('click', (e) => {
+    const row = e.target.closest('.cb-qi');
+    if (!row) return;
+    const slug = row.dataset.slug;
+    const p = bySlug(slug);
+    const sb = e.target.closest('[data-size]');
+    if (sb) {
+      qState.size[slug] = sb.dataset.size;
+      return renderQuick();
+    }
+    const size = qState.size[slug] || (inStock(p)[0] || {}).size;
+    if (!size) return;
+    if (e.target.closest('[data-buy]')) {
+      add(slug, size, p.n);
+      closeQuick();
+      openDrawer();
+    } else if (e.target.closest('[data-add]')) add(slug, size, p.n);
+  });
+  const quickBtn = $('#cbQuickBtn');
+  if (quickBtn) quickBtn.addEventListener('click', openQuick);
+
   /* ---------- boot ---------- */
-  window.CBStore = { add, api, toggleWish, openBag: openDrawer, account };
+  window.CBStore = { add, api, toggleWish, openBag: openDrawer, account, openQuick };
   renderCount();
   api('/api/me')
     .then((r) => {
