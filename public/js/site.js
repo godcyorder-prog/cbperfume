@@ -195,20 +195,18 @@ const prods=PRODUCTS.map(x=>{const variants=(x.variants&&x.variants.length)?x.va
   return {...x,slug:x.slug||slugOf(x.n),variants,p:v.price,o:v.mrp,b:x.isNew?'Latest creation':(off?`−${off}%`:'')};});
 function renderGrid(filter){
   const list=prods.filter(x=>filter==='All'||x.f===filter);
-  document.getElementById('grid').innerHTML=list.map((x,i)=>`
-  <div class="prod">
+  document.getElementById('grid').innerHTML=list.map((x,i)=>{
+    const open=x.variants.find(v=>v.inStock!==false), url='/perfume/'+encodeURIComponent(x.slug||'');
+    return `
+  <div class="prod" data-url="${esc(url)}">
     <div class="ph" style="background-image:url('${PIMG(x.img)}')">
-      ${x.b?`<span class="badge">${x.b}</span>`:''}
-      <button class="wish" aria-label="Add to wishlist" data-slug="${esc(x.slug)}"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
-      <button class="add" data-name="${esc(x.n)}" data-slug="${esc(x.slug)}" ${x.variants.some(v=>v.inStock!==false)?'':'disabled'}>${x.variants.some(v=>v.inStock!==false)?'Add to bag':'Sold out'}</button>
-    <div class="meta">
-      <div><h4>${esc(x.n)}</h4><div class="sub">${esc(x.f)} · ${esc((x.notes||[]).slice(0,2).join(', '))}</div><div class="stars"><i style="margin:0">${x.reviews??24} reviews</i></div>
-        <div class="sizes">${x.variants.map((v,j)=>`<button data-size="${esc(v.size)}" data-price="${v.price}" data-mrp="${v.mrp||''}" class="${j===0?'on':''}" ${v.inStock===false?'disabled title="Sold out"':''}>${esc(v.size)}</button>`).join('')}</div>
-        ${x.variants[0].low?`<div class="low">Only ${x.variants[0].low} left</div>`:''}</div>
-      <div class="price">${inr(x.p)}${x.o?`<s>${inr(x.o)}</s>`:''}</div>
+      <div class="cap">
+        <div class="cap-l"><h4><a href="${esc(url)}">${esc(x.n)}</a></h4><div class="sub">${esc(x.f)} · ${esc((x.notes||[]).slice(0,2).join(', '))}</div></div>
+        <div class="price">${inr(x.p)}${x.o?`<s>${inr(x.o)}</s>`:''}</div>
+      </div>
+      <button class="add" data-name="${esc(x.n)}" data-slug="${esc(x.slug)}" data-size="${esc(open?open.size:'')}" ${open?'':'disabled'}>${open?'Add to bag':'Sold out'}</button>
     </div>
-    </div>
-  </div>`).join('');
+  </div>`;}).join('');
   if(window.gsap) gsap.from('#grid .prod',{y:50,opacity:0,stagger:.07,duration:.9,ease:'expo.out'});
 }
 renderGrid('All');
@@ -221,8 +219,10 @@ document.getElementById('grid').addEventListener('click',e=>{
   const w=e.target.closest('.wish'); if(w){if(window.CBStore)CBStore.toggleWish(w.dataset.slug,w);else w.classList.toggle('on');return;}
   const sz=e.target.closest('.sizes button'); if(sz){sz.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===sz));
     const pr=sz.closest('.prod').querySelector('.price');pr.innerHTML=inr(+sz.dataset.price)+(sz.dataset.mrp?`<s>${inr(+sz.dataset.mrp)}</s>`:'');return;}
-  const a=e.target.closest('.add'); if(!a||a.disabled) return;
-  const size=(a.closest('.prod').querySelector('.sizes button.on')||{}).dataset?.size||'100 ml';
+  const a=e.target.closest('.add');
+  if(!a){const card=e.target.closest('.prod');if(card&&card.dataset.url&&!e.target.closest('a'))location.href=card.dataset.url;return;}
+  if(a.disabled) return;
+  const size=a.dataset.size||'100 ml';
   const r=a.getBoundingClientRect(), t=document.getElementById('bagBtn').getBoundingClientRect();
   const d=document.createElement('div'); d.className='fly-dot'; d.style.left=(r.left+r.width/2)+'px'; d.style.top=(r.top)+'px'; document.body.appendChild(d);
   const done=()=>{d.remove();if(window.CBStore){CBStore.add(a.dataset.slug,size,a.dataset.name)}else{bag++;document.getElementById('bagCount').textContent=bag}const c=document.getElementById('bagCount');

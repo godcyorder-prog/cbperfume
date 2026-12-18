@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<style>@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/cormorant-garamond-latin-400-italic.woff2) format('woff2')}@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-display:swap;src:url(/fonts/cormorant-garamond-latin-500-italic.woff2) format('woff2')}@font-face{font-family:'Jost';font-style:normal;font-weight:300;font-display:swap;src:url(/fonts/jost-latin-300-normal.woff2) format('woff2')}@font-face{font-family:'Jost';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/jost-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Jost';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/jost-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Jost';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/jost-latin-600-normal.woff2) format('woff2')}</style>
+<link rel="stylesheet" href="/css/store.css">
+<link rel="icon" type="image/png" href="/img/cb-logo.png">
+<style>
+:root{
+  --ink:#faf6f0; --ink-2:#f3ece2; --ivory:#221a14; --ivory-dim:rgba(34,26,20,.62);
+  --gold:#b08a4e; --gold-2:#8c6a33; --line:rgba(34,26,20,.12); --blush:#ecd9cf; --cream:#fffdf9;
+  --serif:'Cormorant Garamond','Cormorant',Georgia,serif; --sans:'Jost','Century Gothic',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink)}
+body{background:radial-gradient(60% 50% at 20% 0%,#f7e9dc,transparent 70%),var(--ink);color:var(--ivory);font-family:var(--sans);font-weight:300;overflow-x:hidden;-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+button{font:inherit}
+.eyebrow{font-size:11px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold)}
+
+/* header (same look as the home page) */
+header.site{position:sticky;top:0;z-index:70}
+.announce{height:34px;background:#221a14;border-bottom:1px solid rgba(176,138,78,.3);overflow:hidden;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:#ecd6a6;display:flex;align-items:center;white-space:nowrap}
+.announce .a-track{display:inline-flex;gap:70px;animation:ann 28s linear infinite;padding-left:70px}
+@keyframes ann{to{transform:translateX(-50%)}}
+nav{display:flex;align-items:center;justify-content:space-between;margin:12px auto 0;width:min(1240px,calc(100% - 24px));padding:9px 22px 9px 28px;border-radius:60px;background:rgba(255,253,249,.82);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 40px rgba(120,90,50,.12),inset 0 0 0 1px rgba(176,138,78,.12)}
+.logo img{height:44px;width:auto;max-width:170px;mix-blend-mode:multiply}
+.nav-links{display:flex;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:rgba(34,26,20,.045);border-radius:40px;padding:6px;gap:2px}
+.nav-links a{white-space:nowrap;padding:10px 16px;border-radius:30px;transition:background .3s}
+.nav-links a:hover{background:#fff;box-shadow:0 4px 14px rgba(120,90,50,.12)}
+.nav-right{display:flex;align-items:center;gap:22px}
+.icon-btn{position:relative;width:22px;height:22px;display:grid;place-items:center;opacity:.85;cursor:pointer;background:none;border:0;color:var(--ivory)}
+.icon-btn:hover{opacity:1}
+.icon-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.3}
+.bag-count[hidden]{display:none}
+.bag-count{position:absolute;top:-7px;right:-9px;min-width:17px;height:17px;border-radius:9px;background:var(--gold);color:var(--ink);font-size:10px;font-weight:600;display:grid;place-items:center;padding:0 4px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,220%);opacity:0;background:var(--ivory);color:var(--ink);padding:14px 22px;border-radius:40px;font-size:13px;z-index:98;transition:transform .5s cubic-bezier(.7,0,.2,1),opacity .5s}
+.toast.show{transform:translate(-50%,0);opacity:1}
+@media (max-width:1100px){.nav-links{display:none}}
+@media (max-width:520px){nav{padding:8px 16px 8px 18px}.nav-right{gap:18px}.logo img{height:36px}}
+
+/* perfume page */
+.pp{width:min(1240px,calc(100% - 40px));margin:0 auto;padding:4vh 0 10vh}
+.pp-back{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ivory-dim);padding:10px 0;transition:color .3s}
+.pp-back:hover{color:var(--gold-2)}
+.pp-main{display:grid;grid-template-columns:1.05fr 1fr;gap:6vw;align-items:start;margin-top:2vh}
+.pp-photo{position:sticky;top:130px}
+.pp-img{aspect-ratio:3/4;border-radius:28px;overflow:hidden;background:#eadbc8;box-shadow:0 40px 80px -40px rgba(110,75,30,.45)}
+.pp-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.pp-img:hover img{transform:scale(1.04)}
+.pp-thumbs{display:flex;gap:10px;margin-top:14px}
+.pp-thumbs button{width:70px;aspect-ratio:3/4;border-radius:12px;overflow:hidden;border:2px solid transparent;cursor:pointer;padding:0;background:#eadbc8}
+.pp-thumbs button.on{border-color:var(--gold)}
+.pp-thumbs img{width:100%;height:100%;object-fit:cover}
+.pp-info{padding-top:3vh}
+.pp-info h1{font-family:var(--serif);font-weight:500;font-size:clamp(46px,5.6vw,86px);line-height:.95;margin:14px 0 14px}
+.pp-rev{font-size:13px;color:var(--ivory-dim)}
+.pp-rev b{color:var(--gold);letter-spacing:2px;font-weight:400;margin-right:8px}
+.pp-price{display:flex;align-items:baseline;gap:14px;margin:28px 0 6px;font-size:30px;font-weight:500}
+.pp-price s{font-size:17px;font-weight:300;color:var(--ivory-dim)}
+.pp-tax{font-size:12px;color:var(--ivory-dim)}
+.pp-label{font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;margin:30px 0 12px}
+.pp-sizes{display:flex;gap:10px;flex-wrap:wrap}
+.pp-sizes button{border:1px solid var(--line);background:#fff;padding:12px 22px;border-radius:40px;cursor:pointer;font-size:14px;transition:.3s}
+.pp-sizes button.on{border-color:var(--ivory);background:var(--ivory);color:#fff}
+.pp-sizes button:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.pp-low{font-size:13px;color:#b4552d;margin-top:12px}
+.pp-buy{display:flex;gap:12px;margin-top:30px}
+.pp-qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:40px;background:#fff}
+.pp-qty button{width:44px;height:54px;border:0;background:none;font-size:20px;cursor:pointer}
+.pp-qty span{min-width:26px;text-align:center;font-weight:500}
+.pp-add{flex:1;border:0;border-radius:40px;background:var(--ivory);color:#fff;font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:background .3s}
+.pp-add:hover{background:var(--gold)}
+.pp-add:disabled{background:#cfc5b8;cursor:not-allowed}
+.pp-wish{display:inline-flex;align-items:center;gap:10px;margin-top:16px;background:none;border:0;cursor:pointer;font-size:13px;color:var(--ivory-dim)}
+.pp-wish svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5}
+.pp-wish.on{color:#c2364f}.pp-wish.on svg{fill:#e2566e;stroke:#e2566e}
+.pp-desc{font-size:16px;line-height:1.85;color:var(--ivory-dim);margin-top:34px;padding-top:30px;border-top:1px solid var(--line)}
+.pp-notes{display:flex;gap:10px;flex-wrap:wrap}
+.pp-notes span{padding:10px 18px;border-radius:40px;background:rgba(176,138,78,.1);color:var(--gold-2);font-size:13px;font-weight:500}
+.pp-perks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:34px}
+.pp-perks div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;font-size:12px;line-height:1.5;color:var(--ivory-dim)}
+.pp-perks b{display:block;font-size:13px;font-weight:600;color:var(--ivory);margin-bottom:4px}
+.pp-more{margin-top:14vh}
+.pp-more h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4vw,60px);margin:12px 0 5vh}
+.pp-more h2 em{color:var(--gold-2)}
+.pp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.pp-card .ph{aspect-ratio:3/4;border-radius:22px;overflow:hidden;background:#eadbc8}
+.pp-card img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.pp-card:hover img{transform:scale(1.05)}
+.pp-card h3{font-family:var(--serif);font-weight:500;font-size:22px;margin-top:14px}
+.pp-card p{font-size:13px;color:var(--ivory-dim);margin-top:4px}
+footer.pp-foot{border-top:1px solid var(--line);padding:40px 20px;text-align:center;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ivory-dim)}
+.pp-in{opacity:0;transform:translateY(24px);animation:ppIn .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes ppIn{to{opacity:1;transform:none}}
+@media (max-width:900px){.pp-main{grid-template-columns:1fr;gap:4vh}.pp-photo{position:static}.pp-grid{grid-template-columns:repeat(2,1fr)}.pp-info{padding-top:0}}
+@media (max-width:520px){.pp{width:calc(100% - 28px)}.pp-perks{grid-template-columns:1fr}.pp-price{font-size:26px}.pp-grid{gap:14px}.pp-card h3{font-size:18px}}
+</style>
+</head>
+<body>
+<header class="site">
+<div class="announce"><div class="a-track">
+  <span>The Character Collection is here</span><span>✦</span><span>Find your scent with Scenture AI</span><span>✦</span><span>Free shipping on orders over ₹500</span><span>✦</span>
+  <span>The Character Collection is here</span><span>✦</span><span>Find your scent with Scenture AI</span><span>✦</span><span>Free shipping on orders over ₹500</span><span>✦</span>
+</div></div>
+<nav>
+  <a href="/" class="logo"><img src="/img/cb-logo.png" alt="CB Perfume"></a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/#shop">Shop</a>
+    <a href="/#scenture">Scenture</a>
+    <a href="/#about">About</a>
+    <a href="/#contact">Contact</a>
+  </div>
+  <div class="nav-right">
+    <button class="icon-btn" aria-label="Wishlist"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+    <button class="icon-btn" id="bagBtn" aria-label="Bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="bag-count" id="bagCount">0</span></button>
+    <button class="icon-btn" id="bellBtn" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="bag-count" id="bellCount" hidden>0</span></button>
+    <button class="icon-btn" aria-label="Profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></button>
+  </div>
+</nav>
+</header>
+
+<main class="pp" id="pp"></main>
+<footer class="pp-foot">© CB Perfume · Character based perfume · <a href="/">Back to home</a></footer>
+<div class="toast" id="toast"></div>
+
+<!--PRODUCTS_DATA-->
+<script src="/js/perfume.js"></script>
+<script src="/js/store.js"></script>
+</body>
+</html>

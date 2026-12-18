@@ -27,6 +27,7 @@ function toStorefront(p) {
     n: p.name,
     f: p.family,
     img: p.images[0] || '',
+    imgs: p.images,
     notes: p.notes,
     d: p.description,
     isNew: p.isLatest,
@@ -78,6 +79,28 @@ function createApp() {
       const products = (await shop.activeProducts()).map(toStorefront);
       res.set('Cache-Control', 'no-cache');
       res.type('html').send(html.replace('<!--PRODUCTS_DATA-->', `<script id="products-data" type="application/json">${safeJson(products)}</script>`));
+    })
+  );
+
+  // One page per perfume: /perfume/<slug>. Unknown or hidden perfumes go back to the shop.
+  const perfumePath = path.join(PUBLIC, 'perfume.html');
+  const escHtml = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  app.get(
+    '/perfume/:slug',
+    ah(async (req, res) => {
+      const products = (await shop.activeProducts()).map(toStorefront);
+      const p = products.find((x) => x.slug === String(req.params.slug).toLowerCase());
+      if (!p) return res.redirect(302, '/#shop');
+      const html = fs.readFileSync(perfumePath, 'utf8');
+      res.set('Cache-Control', 'no-cache');
+      res
+        .type('html')
+        .send(
+          html
+            .replace(/{{TITLE}}/g, escHtml(`${p.n} · ${p.f} perfume | CB Perfume`))
+            .replace(/{{DESC}}/g, escHtml(p.d || `${p.n}, a ${p.f.toLowerCase()} character perfume by CB Perfume.`))
+            .replace('<!--PRODUCTS_DATA-->', `<script id="products-data" type="application/json">${safeJson(products)}</script><script id="product-slug" type="application/json">${safeJson(p.slug)}</script>`)
+        );
     })
   );
 
