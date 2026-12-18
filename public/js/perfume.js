@@ -62,6 +62,9 @@
       .map((x) => `<a class="pp-card" href="/perfume/${encodeURIComponent(x.slug)}"><div class="ph"><img src="${esc(x.img)}" alt="${esc(x.n)}" loading="lazy"></div><h3>${esc(x.n)}</h3><p>${esc(x.f)} · ${inr(x.p)}</p></a>`)
       .join('')}</div></section>` : ''}`;
 
+  const wa = document.getElementById('waFloat');
+  if (wa) wa.href = 'https://wa.me/918714149977?text=' + encodeURIComponent(`Hi CB Perfume, I'd like to know more about ${p.n}.`);
+
   let sel = firstOpen;
   let qty = 1;
   const show = () => {

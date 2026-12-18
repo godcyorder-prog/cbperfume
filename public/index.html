@@ -222,6 +222,17 @@ section{position:relative}
 .quote cite{display:block;margin-top:30px;font-style:normal;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--ivory-dim)}
 
 /* FOOTER */
+/* floating WhatsApp button */
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:80;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px rgba(37,211,102,.45);transition:transform .3s}
+.wa-float svg{width:30px;height:30px}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float::before{content:"";position:absolute;inset:0;border-radius:50%;background:#25d366;opacity:.5;animation:waPulse 2.4s ease-out infinite;z-index:-1}
+@keyframes waPulse{to{transform:scale(1.6);opacity:0}}
+@media (max-width:520px){.wa-float{width:52px;height:52px;right:16px;bottom:16px}.wa-float svg{width:27px;height:27px}}
+.f-social{display:flex;gap:12px;margin-top:22px}
+.f-social a{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--ivory);transition:.3s}
+.f-social a:hover{background:var(--ivory);color:#fff;border-color:var(--ivory)}
+.f-social svg{width:20px;height:20px}
 footer{padding:12vh 6vw 4vh;border-top:1px solid var(--line)}
 .f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1.4fr;gap:4vw}
 .f-grid h5{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:22px;font-weight:600}
@@ -464,7 +475,7 @@ footer{padding:12vh 6vw 4vh;border-top:1px solid var(--line)}
   </ol>
   <div class="m-quick"><span>Quick shop</span><a href="#shop" data-fam="Floral">Floral</a><a href="#shop" data-fam="Woody">Woody</a><a href="#shop" data-fam="Oriental">Oriental</a><a href="#shop" data-fam="Fresh">Fresh</a><a href="#shop" data-fam="Fruity">Fruity</a></div>
   <div class="m-photo" id="mPhoto"><span id="mLabel">Damask Rose</span></div>
-  <div class="m-foot"><span>Hilite Business Park, Kozhikode</span><span>info@cbperfume.in · +91 87141 49977</span><span>Instagram · Facebook · YouTube</span></div>
+  <div class="m-foot"><span>Hilite Business Park, Kozhikode</span><span>info@cbperfume.in · +91 87141 49977</span><span><a href="https://wa.me/918714149977" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://www.instagram.com/cbperfume/" target="_blank" rel="noopener">Instagram</a> · Facebook · YouTube</span></div>
 </div>
 <div class="petals" id="petals"></div>
 
@@ -636,7 +647,8 @@ footer{padding:12vh 6vw 4vh;border-top:1px solid var(--line)}
 <!-- FOOTER -->
 <footer id="contact">
   <div class="f-grid">
-    <div class="f-brand"><div class="logo"><img src="/img/cb-logo.png" alt="CB Perfume"></div><p>Character-based perfumery from Kozhikode. Every scent composed around a personality.</p></div>
+    <div class="f-brand"><div class="logo"><img src="/img/cb-logo.png" alt="CB Perfume"></div><p>Character-based perfumery from Kozhikode. Every scent composed around a personality.</p>
+      <div class="f-social"><a href="https://wa.me/918714149977" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg></a><a href="https://www.instagram.com/cbperfume/" target="_blank" rel="noopener" aria-label="Instagram @cbperfume"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg></a></div></div>
     <div><h5>Information</h5><ul><li><a href="#contact">Contact us</a></li><li><a href="#">Profile</a></li><li><a href="#">Order &amp; Returns</a></li><li><a href="#">FAQs</a></li></ul></div>
     <div><h5>Quick shop</h5><ul><li><a href="#shop" data-fam="Floral">Floral</a></li><li><a href="#shop" data-fam="Woody">Woody</a></li><li><a href="#shop" data-fam="Oriental">Oriental</a></li><li><a href="#shop" data-fam="Fresh">Fresh</a></li><li><a href="#shop" data-fam="Fruity">Fruity</a></li></ul></div>
     <div><h5>Customer services</h5><ul><li><a href="#">FAQs</a></li><li><a href="#">Shipping</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Return &amp; Refund Policy</a></li></ul></div>
@@ -644,13 +656,15 @@ footer{padding:12vh 6vw 4vh;border-top:1px solid var(--line)}
       <li>Door No: 2211, Hilite Business Park,<br>Tower 2, Second Floor, Kozhikode 673014</li>
       <li><a href="mailto:info@cbperfume.in">info@cbperfume.in</a></li>
       <li><a href="tel:+918714149977">+91 87141 49977</a></li>
-      <li><a href="#">Instagram</a> · <a href="#">Facebook</a> · <a href="#">YouTube</a></li>
+      <li><a href="https://wa.me/918714149977" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://www.instagram.com/cbperfume/" target="_blank" rel="noopener">Instagram @cbperfume</a></li>
+      <li><a href="#">Facebook</a> · <a href="#">YouTube</a></li>
     </ul></div>
   </div>
   <div class="f-huge">CB <em>Perfume</em></div>
   <div class="f-bottom"><span>© 2026 CB Perfume. All rights reserved.</span><span>Character-based perfume · Kozhikode</span></div>
 </footer>
 
+<a class="wa-float" href="https://wa.me/918714149977" target="_blank" rel="noopener" aria-label="Chat with CB Perfume on WhatsApp" id="waFloat"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg></a>
 <script src="/js/boot.js"></script>
 <script src="/vendor/gsap.min.js"></script>
 <script src="/vendor/ScrollTrigger.min.js"></script>
