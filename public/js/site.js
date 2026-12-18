@@ -201,12 +201,12 @@ function renderGrid(filter){
       ${x.b?`<span class="badge">${x.b}</span>`:''}
       <button class="wish" aria-label="Add to wishlist" data-slug="${esc(x.slug)}"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
       <button class="add" data-name="${esc(x.n)}" data-slug="${esc(x.slug)}" ${x.variants.some(v=>v.inStock!==false)?'':'disabled'}>${x.variants.some(v=>v.inStock!==false)?'Add to bag':'Sold out'}</button>
-    </div>
     <div class="meta">
       <div><h4>${esc(x.n)}</h4><div class="sub">${esc(x.f)} · ${esc((x.notes||[]).slice(0,2).join(', '))}</div><div class="stars"><i style="margin:0">${x.reviews??24} reviews</i></div>
         <div class="sizes">${x.variants.map((v,j)=>`<button data-size="${esc(v.size)}" data-price="${v.price}" data-mrp="${v.mrp||''}" class="${j===0?'on':''}" ${v.inStock===false?'disabled title="Sold out"':''}>${esc(v.size)}</button>`).join('')}</div>
         ${x.variants[0].low?`<div class="low">Only ${x.variants[0].low} left</div>`:''}</div>
       <div class="price">${inr(x.p)}${x.o?`<s>${inr(x.o)}</s>`:''}</div>
+    </div>
     </div>
   </div>`).join('');
   if(window.gsap) gsap.from('#grid .prod',{y:50,opacity:0,stagger:.07,duration:.9,ease:'expo.out'});

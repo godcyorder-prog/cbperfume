@@ -304,10 +304,10 @@ footer{padding:12vh 6vw 4vh;border-top:1px solid var(--line)}
 
 /* SHOP */
 .shop{padding:18vh 5vw 14vh}
-.shop-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:7vh}
+.shop-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:30px;margin-bottom:7vh}
 .shop-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5.6vw,88px);line-height:.95}
 .shop-head h2 em{color:var(--gold-2)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .tabs button{font:inherit;font-size:11px;letter-spacing:.2em;text-transform:uppercase;background:none;color:var(--ivory-dim);border:1px solid var(--line);padding:11px 18px;border-radius:40px;cursor:pointer;transition:.3s}
 .tabs button.on,.tabs button:hover{color:var(--ink);background:var(--ivory);border-color:var(--ivory)}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 22px}
@@ -324,8 +324,19 @@ footer{padding:12vh 6vw 4vh;border-top:1px solid var(--line)}
 .prod:hover .add,.prod .add:focus{transform:translateY(0)}
 .prod .add:hover{background:var(--gold)}
 @media (hover:none){.prod .add{transform:none}}
-.prod .meta{padding:16px 4px 0;display:flex;justify-content:space-between;gap:12px}
-.prod h4{font-family:var(--serif);font-weight:400;font-size:21px}
+/* details sit inside the photo, on a soft dark fade so the text is readable */
+.prod .meta{position:absolute;left:0;right:0;bottom:0;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:70px 18px 18px;color:#fff;
+  background:linear-gradient(to top,rgba(22,15,10,.86) 0%,rgba(22,15,10,.6) 50%,rgba(22,15,10,0) 100%);transition:padding-bottom .5s cubic-bezier(.7,0,.2,1);cursor:default}
+.prod:hover .meta,.prod .ph:focus-within .meta{padding-bottom:74px}
+@media (hover:none){.prod .meta{padding-bottom:74px}}
+.prod .meta .sub{color:rgba(255,255,255,.78)}
+.prod .meta .stars i{color:rgba(255,255,255,.7)}
+.prod .meta .price s{color:rgba(255,255,255,.6)}
+.prod .meta .low{color:#ffb592}
+.prod .meta .sizes button{border-color:rgba(255,255,255,.4);color:rgba(255,255,255,.85)}
+.prod .meta .sizes button.on{border-color:var(--champagne,#d9bf8c);color:var(--champagne,#d9bf8c)}
+.prod .meta .sizes button:disabled{opacity:.45}
+.prod h4{font-family:var(--serif);font-weight:400;font-size:22px;color:#fff;line-height:1.1}
 .prod .sub{font-size:12px;color:var(--ivory-dim);margin-top:5px;letter-spacing:.04em}
 .prod .price{font-size:15px;font-weight:600;white-space:nowrap;text-align:right}
 .prod .price s{display:block;font-weight:300;font-size:12px;color:var(--ivory-dim)}
@@ -338,7 +349,17 @@ footer{padding:12vh 6vw 4vh;border-top:1px solid var(--line)}
 .sizes button{font:inherit;font-size:10.5px;background:none;border:1px solid var(--line);color:var(--ivory-dim);padding:5px 10px;border-radius:20px;cursor:pointer}
 .sizes button.on{border-color:var(--gold);color:var(--gold-2)}
 @media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:520px){.grid{gap:22px 12px}.prod h4{font-size:17px}.prod .meta{flex-direction:column;gap:4px}.prod .price{text-align:left}}
+@media (max-width:520px){.grid{gap:22px 12px}
+  .prod .meta{flex-direction:column;align-items:stretch;gap:2px;padding:44px 10px 54px}
+  .prod:hover .meta,.prod .ph:focus-within .meta{padding-bottom:54px}
+  .prod h4{font-size:16px}
+  .prod .meta .sub{font-size:10.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prod .meta .stars{display:none}
+  .prod .meta .sizes{margin-top:6px;gap:4px;flex-wrap:wrap}
+  .prod .meta .sizes button{font-size:9.5px;padding:3px 7px}
+  .prod .price{text-align:left;font-size:13px;display:flex;gap:6px;align-items:baseline}
+  .prod .price s{display:inline;font-size:10.5px}
+  .prod .add{left:8px;right:8px;bottom:8px;padding:10px;font-size:9.5px;letter-spacing:.16em}}
 
 /* light-theme extras */
 .hero-title h1 em{background:linear-gradient(100deg,#8c6a33 0%,#c9a25e 30%,#f1dfb4 45%,#c9a25e 60%,#8c6a33 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s ease-in-out infinite}
