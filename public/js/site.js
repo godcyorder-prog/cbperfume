@@ -232,7 +232,7 @@ document.getElementById('tabs').addEventListener('click',e=>{
 
 /* delivery scene: play when it scrolls into view, reset once it is fully out of view */
 (()=>{const d=document.getElementById('deliver');if(!d||!('IntersectionObserver' in window)){if(d)d.classList.add('play');return;}
-  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.5)d.classList.add('play');else if(!e.isIntersecting)d.classList.remove('play');}),{threshold:[0,.5]}).observe(d);})();
+  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.2)d.classList.add('play');else if(!e.isIntersecting)d.classList.remove('play');}),{threshold:[0,.2]}).observe(d);})();
 let bag=0;
 document.getElementById('grid').addEventListener('click',e=>{
   const w=e.target.closest('.wish'); if(w){if(window.CBStore)CBStore.toggleWish(w.dataset.slug,w);else w.classList.toggle('on');return;}
